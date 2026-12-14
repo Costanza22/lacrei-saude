@@ -31,10 +31,11 @@ export default function Home() {
             <p>A Lacrei Saúde aproxima a comunidade LGBTQIAPN+ de profissionais que acolhem sua identidade. Explore a busca por especialidade, cidade ou forma de atendimento.</p>
             <Action href="/profissionais">Encontrar profissionais <ArrowRight size={21} aria-hidden /></Action>
           </div>
-          <Image src="/acolhimento.svg" width={560} height={450} alt="" loading="eager" />
+          <Image src={(process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/acolhimento.svg"} width={560} height={450} alt="" loading="eager" />
         </div>
       </Hero>
       <Duvidas />
     </main>
   );
 }
+
