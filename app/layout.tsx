@@ -1,31 +1,24 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Providers from "@/lib/providers";
-
-import StyledComponentsRegistry from "../lib/registry";
-
+import StyledComponentsRegistry from "@/lib/registry";
+import "@fontsource-variable/nunito";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Lacrei Saúde",
-  description:
-    "Encontre profissionais de saúde que respeitam sua identidade.",
+  title: { default: "Lacrei Saúde", template: "%s | Lacrei Saúde" },
+  description: "Encontre profissionais de saúde que respeitam sua identidade. Projeto demonstrativo.",
+  robots: { index: false },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: ReactNode;
-}) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="pt-BR">
       <body>
-  <StyledComponentsRegistry>
-    <Providers>
-      {children}
-    </Providers>
-  </StyledComponentsRegistry>
-</body>
+        <StyledComponentsRegistry>
+          <Providers>{children}</Providers>
+        </StyledComponentsRegistry>
+      </body>
     </html>
   );
 }
