@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import Header from "@/components/Header";
 import Providers from "@/lib/providers";
 import StyledComponentsRegistry from "@/lib/registry";
 import "@fontsource-variable/nunito";
@@ -16,9 +17,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="pt-BR">
       <body>
         <StyledComponentsRegistry>
-          <Providers>{children}</Providers>
+          <Providers>
+            <Header />
+            {children}
+          </Providers>
         </StyledComponentsRegistry>
       </body>
     </html>
   );
 }
+
