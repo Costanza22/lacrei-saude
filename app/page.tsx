@@ -1,13 +1,12 @@
 "use client";
 
 import styled from "styled-components";
-import { theme } from "@/styles/theme";
 
 const Title = styled.h1`
-  color: ${theme.colors.primaryDark};
-  font-size: ${theme.typography.fontSize.headlineXl};
-  font-weight: ${theme.typography.fontWeight.bold};
-  line-height: ${theme.typography.lineHeight.heading};
+  color: ${({ theme }) => theme.colors.primaryDark};
+  font-size: ${({ theme }) => theme.typography.fontSize.headlineXl};
+  font-weight: ${({ theme }) => theme.typography.fontWeight.bold};
+  line-height: ${({ theme }) => theme.typography.lineHeight.heading};
   text-align: center;
 `;
 

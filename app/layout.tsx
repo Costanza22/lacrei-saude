@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import Providers from "@/lib/providers";
 
 import StyledComponentsRegistry from "../lib/registry";
 
@@ -19,10 +20,12 @@ export default function RootLayout({
   return (
     <html lang="pt-BR">
       <body>
-        <StyledComponentsRegistry>
-          {children}
-        </StyledComponentsRegistry>
-      </body>
+  <StyledComponentsRegistry>
+    <Providers>
+      {children}
+    </Providers>
+  </StyledComponentsRegistry>
+</body>
     </html>
   );
 }
