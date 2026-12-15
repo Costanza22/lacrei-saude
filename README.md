@@ -79,7 +79,16 @@ Na versão com favoritos, repeti os testes com o leitor virtual Guidepup e verif
 
 ### Teste com o Narrador do Windows
 
-Antes da inclusão dos favoritos, a verificação foi feita no Google Chrome com o Narrador do Windows ativado. Para reproduzi-la, abra a busca e siga os passos abaixo.
+Na versão com favoritos e comparação, o teste foi repetido no Chrome com o Narrador do Windows. Na página inicial, selecione **Psicologia**, avance e mantenha **Tanto faz** para ver Camila e Marina.
+
+| Ação | Resultado observado |
+| --- | --- |
+| Avançar com Enter | O Narrador anunciou o título “Como prefere o atendimento?”. |
+| Marcar o coração de Camila | O leitor identificou “Favoritar Camila Moraes” como botão de alternância. A contagem visual passou de zero para um e voltou a zero ao desfazer a marcação. |
+| Marcar Comparar com Espaço nos dois perfis | O leitor anunciou “Comparar perfis, um de dois” e depois “dois de dois”. |
+| Abrir o perfil de Camila com Enter | O leitor identificou a caixa de diálogo pelo nome e anunciou Fechar. Esc fechou o diálogo. |
+
+O teste anterior dos filtros também foi feito com o Narrador no Chrome.
 
 | Ação | Resultado observado |
 | --- | --- |
@@ -92,14 +101,14 @@ Também foram verificadas as dez rotas em 320, 375, 768 e 1280 px, sem rolagem h
 
 ### Lighthouse mobile
 
-Resultados da [auditoria realizada no GitHub Actions](https://github.com/Costanza22/lacrei-saude/actions/runs/49439736211) com Lighthouse 13.8.0.
+Resultados da [auditoria realizada no GitHub Actions](https://github.com/Costanza22/lacrei-saude/actions/runs/49440972471) com Lighthouse 13.8.0.
 
 | Página | Desempenho | Acessibilidade |
 | --- | ---: | ---: |
-| Início | 81 | 100 |
+| Início | 83 | 100 |
 | Busca de profissionais | 100 | 100 |
 
-A página inicial ficou um ponto acima da meta de desempenho de 80. Como a pontuação varia por execução, vale repetir a auditoria após mudanças de imagens, fontes ou scripts. A medição cobre as duas páginas principais.
+A página inicial passou de 81 na [medição anterior](https://github.com/Costanza22/lacrei-saude/actions/runs/49439736211) para 83 nesta execução, acima da meta de 80. Como a pontuação varia por execução, vale repetir a auditoria após mudanças de imagens, fontes ou scripts. A medição cobre as duas páginas principais.
 | Mínimo do desafio | 80 | 90 |
 
 As notas podem variar. Para repetir a medição, aguarde a conclusão do deploy e selecione **Run workflow** em [Lighthouse mobile](https://github.com/Costanza22/lacrei-saude/actions/workflows/auditoria.yml).
