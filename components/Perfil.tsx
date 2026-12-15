@@ -2,7 +2,7 @@
 
 import { useId, useRef } from "react";
 import styled from "styled-components";
-import { MapPin, Stethoscope, X } from "lucide-react";
+import { Heart, MapPin, Stethoscope, X } from "lucide-react";
 import type { Perfil } from "@/lib/busca";
 import { Button, Quiet } from "./ui";
 
@@ -20,6 +20,9 @@ const Card = styled.article`
   p { display: flex; align-items: center; gap: .5rem; }
   span { background: #e3f6ef; color: #014c37; border-radius: 2rem; padding: .25rem .8rem; }
   button { margin-top: auto; }
+  .top { width: 100%; display: flex; align-items: center; gap: .75rem; }
+  .top b { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: #014c37; color: white; }
+  .top button { margin-left: auto; min-width: 44px; display: grid; place-items: center; }
   dialog {
     width: min(92%, 28rem);
     padding: 2rem;
@@ -31,12 +34,18 @@ const Card = styled.article`
   }
 `;
 
-export function PerfilCard({ perfil }: { perfil: Perfil }) {
+export function PerfilCard({ perfil, salvo, alternar }: { perfil: Perfil; salvo: boolean; alternar: () => void }) {
   const modal = useRef<HTMLDialogElement>(null);
   const titulo = useId();
   return (
     <Card>
-      <span>{perfil.modo}</span>
+      <div className="top">
+        <b aria-hidden>{perfil.nome.split(" ").map(parte => parte[0]).join("")}</b>
+        <span>{perfil.modo}</span>
+        <Quiet aria-label={`Favoritar ${perfil.nome}`} aria-pressed={salvo} onClick={alternar}>
+          <Heart aria-hidden fill={salvo ? "currentColor" : "none"} />
+        </Quiet>
+      </div>
       <h2>{perfil.nome}</h2>
       <small>{perfil.pronomes}</small>
       <p><Stethoscope size={18} aria-hidden />{perfil.area}</p>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { usePreferencias } from "@/lib/providers";
 import styled from "styled-components";
 import Link from "next/link";
@@ -34,9 +34,36 @@ const Section = styled.section`
 export default function Busca() {
   const [termo, setTermo] = useState("");
   const { area, modo, setArea, setModo } = usePreferencias();
-  const lista = buscar(termo, area, modo);
+  const [favoritos, setFavoritos] = useState<number[]>([]);
+  const [somenteSalvos, setSomenteSalvos] = useState(false);
+  const [aviso, setAviso] = useState("");
+  const lista = buscar(termo, area, modo).filter(p => !somenteSalvos || favoritos.includes(p.id));
+
+  useEffect(() => {
+    const carregar = () => {
+      try {
+        const ids = JSON.parse(localStorage.getItem("lacrei:perfis") ?? "[]");
+        if (Array.isArray(ids)) setFavoritos(buscar("", "", "").map(p => p.id).filter(id => ids.includes(id)));
+      } catch {
+        setAviso("Não foi possível recuperar os favoritos neste navegador.");
+      }
+    };
+    carregar();
+  }, []);
+
+  function alternar(id: number) {
+    const novos = favoritos.includes(id) ? favoritos.filter(item => item !== id) : [...favoritos, id];
+    setFavoritos(novos);
+    try {
+      localStorage.setItem("lacrei:perfis", JSON.stringify(novos));
+      setAviso("");
+    } catch {
+      setAviso("Os favoritos serão mantidos apenas enquanto esta página estiver aberta.");
+    }
+  }
 
   function limpar() {
+    setSomenteSalvos(false);
     setTermo("");
     setArea("");
     setModo("");
@@ -44,8 +71,8 @@ export default function Busca() {
 
   return (
     <Section className="wrap">
-      <Link href="/">Voltar ao início</Link>
-      <h1>Encontrar profissionais</h1>
+      <Link href="/">← Rever minhas escolhas</Link>
+      <h1>Encontre seu cuidado</h1>
       <p>Explore perfis fictícios. Esta demonstração não realiza agendamentos.</p>
       <form role="search" aria-label="Filtros de profissionais" onSubmit={e => e.preventDefault()}>
         <label>Nome, cidade ou especialidade
@@ -68,13 +95,16 @@ export default function Busca() {
       </form>
       <div className="status">
         <strong role="status">{lista.length === 1 ? "1 perfil" : `${lista.length} perfis`}</strong>
+        <Quiet aria-pressed={somenteSalvos} onClick={() => setSomenteSalvos(!somenteSalvos)}>
+          {somenteSalvos ? "Mostrar todos" : "Só favoritos"} ({favoritos.length})
+        </Quiet>
         <Quiet onClick={limpar}>Limpar filtros</Quiet>
       </div>
-      {lista.length === 0 && <p>Nenhum perfil encontrado. Tente outra cidade ou remova um filtro.</p>}
+      {aviso && <p role="alert">{aviso}</p>}
+      {somenteSalvos && !favoritos.length ? <p>Use o coração nos perfis para criar sua lista de favoritos.</p> : lista.length === 0 && <p>Nenhum perfil encontrado. Tente outra cidade ou remova um filtro.</p>}
       <div className="grid">
-        {lista.map(p => <PerfilCard key={p.id} perfil={p} />)}
+        {lista.map(p => <PerfilCard key={p.id} perfil={p} salvo={favoritos.includes(p.id)} alternar={() => alternar(p.id)} />)}
       </div>
     </Section>
   );
 }
-
