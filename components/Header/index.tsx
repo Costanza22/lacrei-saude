@@ -1,32 +1,44 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import styled from "styled-components";
 import { CircleHelp, UserRound } from "lucide-react";
 import { Action } from "../ui";
 
 const Bar = styled.header`
-  background: linear-gradient(#effbf8, #fff);
+  background: linear-gradient(#f2fffb, #fff);
   .wrap, nav, a { display: flex; align-items: center; }
   .wrap { min-height: 6rem; justify-content: space-between; gap: .5rem; }
   nav { gap: clamp(.5rem, 3vw, 2rem); }
   a { font-weight: 800; text-decoration: none; min-height: 3rem; justify-content: center; }
-  .brand { font-size: clamp(1.18rem, 4vw, 1.6rem); font-weight: 950; letter-spacing: -.04em; }
+  .brand { flex-shrink: 0; }
+  picture, img { display: block; }
   .help { min-width: 44px; gap: .5rem; }
   .help:hover { text-decoration: underline; }
   @media(max-width: 45rem) {
+    nav { gap: 1.5rem; }
+    img { width: 134px; height: 16px; }
     span { display: none; }
     nav a:last-child { padding: .75rem; }
   }
 `;
 
+const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export default function Header() {
   return (
     <>
       <a className="skip" href="#conteudo">Pular para o conteúdo</a>
-      <Bar>
+      <Bar id="topo" tabIndex={-1}>
         <div className="wrap">
-          <Link className="brand" href="/">Lacrei Saúde</Link>
+          <Link className="brand" href="/">
+            <picture>
+              <source media="(max-width: 45rem)" srcSet={base + "/marca-mobile.svg"} />
+              <Image src={base + "/marca.svg"} width={203} height={26}
+                alt="Lacrei Saúde" unoptimized loading="eager" />
+            </picture>
+          </Link>
           <nav aria-label="Principal">
             <Link href="/#ajuda" aria-label="Ajuda" className="help">
               <CircleHelp aria-hidden size={22} /><span>Ajuda</span>
