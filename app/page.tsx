@@ -1,79 +1,115 @@
 "use client";
 
+import { useRef, useState } from "react";
 import Image from "next/image";
 import styled from "styled-components";
-import { ArrowRight, MessagesSquare, Apple, Stethoscope, LayoutGrid } from "lucide-react";
-import { Action } from "@/components/ui";
+import { ArrowRight, MessagesSquare, Apple, Stethoscope, Compass, Video, MapPin, Sparkles } from "lucide-react";
+import { Action, Button, Quiet } from "@/components/ui";
 import Duvidas from "@/components/Duvidas";
 import { usePreferencias } from "@/lib/providers";
-import { areas, buscar } from "@/lib/busca";
+import { buscar } from "@/lib/busca";
 
-const Hero = styled.section`
-  background: linear-gradient(#e3f6ef, #f6fcfa);
-  padding-block: clamp(2rem, 4vw, 4rem);
-  .wrap { display: grid; gap: 2rem; align-items: center; }
-  h1 { color: #014c37; max-width: 18ch; }
-  p { max-width: 42ch; margin-top: 1rem; font-size: 1.125rem; }
-  img { display: block; width: min(100%, 20rem); height: auto; margin: 1rem auto 0; }
-  .choices { background: white; padding: clamp(1rem,3vw,2rem); border-radius: 1.5rem; box-shadow: 0 8px 32px #014c3712; }
-  fieldset { padding: 0; border: 0; min-width: 0; margin: 0 0 1.5rem; }
-  legend { font-size: 1.125rem; font-weight: 700; margin-bottom: .75rem; }
-  .options { display: grid; gap: .75rem; }
-  label { display: flex; align-items: center; gap: .625rem; padding: .75rem;
-    border: 1px solid #829d95; border-radius: .5rem; font-weight: 700; cursor: pointer; }
-  input { accent-color: #007756; width: 1rem; height: 1rem; flex-shrink: 0; }
-  label:has(:checked) { background: #effaf6; border-color: #007756; box-shadow: inset 0 0 0 1px #007756; color: #014c37; }
-  label:hover { border-color: #007756; }
-  svg { flex-shrink: 0; }
-  label svg { color: #007756; margin-left: auto; }
-  .modes { display: flex; gap: .5rem; flex-wrap: wrap; }
-  a { width: 100%; flex-wrap: wrap; }
-  @media(min-width: 35rem) { .options { grid-template-columns: 1fr 1fr; } }
-  @media(min-width: 60rem) { .wrap { grid-template-columns: 4fr 5fr; gap: 3rem; } }
+const Jornada = styled.section`
+  display: grid;
+  margin-top: 2rem;
+  border: 1px solid #c9e4dc;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  .poster { display: flex; flex-direction: column; background: #014c37; color: white; }
+  .intro, .passo { padding: clamp(1.25rem,4vw,4rem); }
+  .intro { padding-bottom: 0; }
+  .intro p { max-width: 36ch; margin-block: 1rem; font-size: 1.125rem; }
+  img { margin-top: auto; width: 100%; height: auto; }
+  .passo { align-self: center; min-width: 0; }
+  .marcador, .rodape { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .marcador { font-weight: 700; color: #007756; }
+  .marcador::after { content: ""; flex: 1; height: .5rem; border-radius: 1rem;
+    background: linear-gradient(to right,#018762 var(--progresso,50%),#d5ede5 0); }
+  .final { --progresso: 100%; }
+  h2 { color: #014c37; margin-block: 1rem 1.5rem; }
+  label { display: flex; align-items: center; gap: .875rem; padding: .875rem;
+    border: 1px solid #69958a; border-radius: .75rem; margin-bottom: .75rem; cursor: pointer; }
+  label:has(:checked) { background: #effaf6; box-shadow: inset 0 0 0 1px #007756; border-color: #007756; }
+  label:hover { border-color: #014c37; }
+  label svg { padding: .55rem; background: #d5ede5; border-radius: 50%; flex-shrink: 0; color: #014c37; }
+  label:nth-child(2) svg { background: #eee6ff; }
+  label:nth-child(3) svg { background: #fff0cb; }
+  label:nth-child(4) svg { background: #ffe1d6; }
+  small { display: block; font-size: .875rem; }
+  input { margin-left: auto; width: 18px; height: 18px; accent-color: #007756; flex-shrink: 0; }
+  .rodape { justify-content: space-between; margin-top: 1.5rem; }
+  @media(max-width: 49.99rem) {
+    img { max-height: 9rem; object-fit: cover; object-position: center 45%; }
+  }
+  @media(min-width: 50rem) { grid-template-columns: 40% 60%; }
 `;
 
-const icons = [LayoutGrid, MessagesSquare, Apple, Stethoscope];
+const etapas = [
+  [
+    ["Psicologia", "Quero conversar sobre como me sinto", MessagesSquare],
+    ["Nutrição", "Quero cuidar da minha alimentação", Apple],
+    ["Clínica geral", "Quero acompanhar minha saúde", Stethoscope],
+    ["", "Quero conhecer as opções", Compass],
+  ],
+  [
+    ["Online", "Por chamada de vídeo", Video],
+    ["Presencial", "Em um consultório", MapPin],
+    ["", "Posso escolher depois", Sparkles],
+  ],
+] as const;
 
 export default function Home() {
   const { area, modo, setArea, setModo } = usePreferencias();
+  const [final, setFinal] = useState(false);
+  const titulo = useRef<HTMLHeadingElement>(null);
   const total = buscar("", area, modo).length;
+
+  function mudarEtapa() {
+    setFinal(!final);
+    requestAnimationFrame(() => titulo.current?.focus());
+  }
+
   return (
     <main id="conteudo" tabIndex={-1}>
-      <Hero>
-        <div className="wrap">
-          <div>
-            <h1>Como podemos cuidar de você hoje?</h1>
-            <p>A Lacrei Saúde conecta pessoas LGBTQIAPN+ a profissionais que respeitam seu nome, seu corpo e sua história.</p>
-            <Image src={(process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/acolhimento.svg"} width={560} height={450} alt="" loading="eager" />
+      <Jornada className="wrap">
+        <div className="poster">
+          <div className="intro">
+            <h1>Minha jornada de cuidado</h1>
+            <p>Olá! Vamos encontrar um atendimento que combine com você?</p>
+            <p>A Lacrei Saúde aproxima pessoas LGBTQIAPN+ de profissionais que acolhem suas histórias.</p>
           </div>
-          <div className="choices">
-            <fieldset>
-              <legend>Qual especialidade você procura?</legend>
-              <div className="options">
-                {["", ...areas].map((item, i) => {
-                  const Icon = icons[i] ?? LayoutGrid;
-                  return <label key={item}>
-                    <input type="radio" name="area" checked={area === item} onChange={() => setArea(item)} />
-                    {item || "Todas"} <Icon aria-hidden size={24} />
-                  </label>;
-                })}
-              </div>
-            </fieldset>
-            <fieldset>
-              <legend>Como prefere o atendimento?</legend>
-              <div className="modes">
-                {["", "Online", "Presencial"].map(item => (
-                  <label key={item}>
-                    <input type="radio" name="modo" checked={modo === item} onChange={() => setModo(item)} />
-                    {item || "Tanto faz"}
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-            <Action href="/profissionais">Ver {total === 1 ? "1 perfil" : `${total} perfis`} <ArrowRight size={21} aria-hidden /></Action>
+          <Image src={(process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/jornada.svg"} width={480} height={280} alt="" loading="eager" />
+        </div>
+        <div className="passo">
+          <div id="etapa" className={final ? "marcador final" : "marcador"}>Etapa {final ? 2 : 1} de 2</div>
+          <h2 ref={titulo} tabIndex={-1} id="pergunta" aria-describedby="etapa">
+            {final ? "Como prefere o atendimento?" : "Por onde quer começar?"}
+          </h2>
+          <div role="radiogroup" aria-labelledby="pergunta">
+            {etapas[final ? 1 : 0].map(([valor, descricao, Icon]) => {
+              const nome = valor || (final ? "Tanto faz" : "Todas as áreas");
+              return (
+                <label key={nome}>
+                  <Icon aria-hidden size={42} />
+                  <span><strong>{nome}</strong><small>{descricao}</small></span>
+                  <input type="radio" name={final ? "modo" : "area"} aria-label={nome}
+                    checked={(final ? modo : area) === valor}
+                    onChange={() => final ? setModo(valor) : setArea(valor)} />
+                </label>
+              );
+            })}
+          </div>
+          <div className="rodape">
+            {final ? <>
+              <Quiet onClick={mudarEtapa}>Voltar</Quiet>
+              <Action href="/profissionais">Ver {total === 1 ? "1 perfil" : `${total} perfis`} <ArrowRight aria-hidden /></Action>
+            </> : <>
+              <small>Sem cadastro</small>
+              <Button onClick={mudarEtapa}>Continuar <ArrowRight aria-hidden /></Button>
+            </>}
           </div>
         </div>
-      </Hero>
+      </Jornada>
       <Duvidas />
     </main>
   );

@@ -14,6 +14,7 @@ test("as escolhas da página inicial filtram a segunda página", async () => {
   const user = userEvent.setup();
   const view = render(<Providers><Home /></Providers>);
   await user.click(screen.getByLabelText("Nutrição"));
+  await user.click(screen.getByRole("button", { name: "Continuar" }));
   await user.click(screen.getByLabelText("Online"));
   expect(screen.getByRole("link", { name: "Ver 1 perfil" }).getAttribute("href")).toBe("/profissionais");
   view.rerender(<Providers><Busca /></Providers>);
@@ -32,3 +33,4 @@ test("favoritos persistem e podem ser removidos", async () => {
   await user.click(screen.getByRole("button", { name: "Favoritar Camila Moraes", pressed: true }));
   expect(screen.getByRole("status").textContent).toBe("0 perfis");
 });
+
