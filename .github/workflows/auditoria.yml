@@ -1,0 +1,35 @@
+name: Lighthouse mobile
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/auditoria.yml'
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  auditar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Medir páginas publicadas
+        run: |
+          npm install --no-audit --no-fund lighthouse@13.8.0
+          for rota in inicio profissionais; do
+            url="https://costanza22.github.io/lacrei-saude/"
+            if [ "$rota" = profissionais ]; then url="${url}profissionais/"; fi
+            npx lighthouse "$url" --quiet --chrome-flags="--headless" --only-categories=performance,accessibility --output=json --output-path="$rota.json"
+          done
+          node <<'JS' >> "$GITHUB_STEP_SUMMARY"
+          for (const page of ["inicio","profissionais"]) {
+            const report = require("./" + page + ".json");
+            if (report.runtimeError) throw Error(report.runtimeError.message);
+            const { performance, accessibility } = report.categories;
+            console.log(page + " · Performance " + Math.round(performance.score*100) + " · Acessibilidade " + Math.round(accessibility.score*100) + "\n");
+            for (const audit of accessibility.auditRefs) {
+              if (report.audits[audit.id].score === 0) console.log("- " + audit.id);
+            }
+          }
+          JS
