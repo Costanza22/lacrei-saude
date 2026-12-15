@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import styled from "styled-components";
 import { CircleHelp, UserRound } from "lucide-react";
+import Leitura from "../Leitura";
 import { Action } from "../ui";
 
 const Bar = styled.header`
@@ -16,11 +17,16 @@ const Bar = styled.header`
   picture, img { display: block; }
   .help { min-width: 44px; gap: .5rem; }
   .help:hover { text-decoration: underline; }
+  .leitura { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-width: 44px; min-height: 48px; color: #007756; font-weight: 800; }
+  .leitura:hover { text-decoration: underline; }
+  @media(max-width: 60rem) { .leitura span { display: none; } }
   @media(max-width: 45rem) {
-    nav { gap: 1.5rem; }
+    nav { gap: 4px; }
+    .wrap { flex-wrap: wrap; padding-block: .5rem; }
+    nav a:last-child { min-height: 48px; padding: 12px; }
     img { width: 134px; height: 16px; }
     span { display: none; }
-    nav a:last-child { padding: .75rem; }
+
   }
 `;
 
@@ -40,6 +46,7 @@ export default function Header() {
             </picture>
           </Link>
           <nav aria-label="Principal">
+            <Leitura />
             <Link href="/duvidas-frequentes" aria-label="Ajuda" className="help">
               <CircleHelp aria-hidden size={22} /><span>Ajuda</span>
             </Link>

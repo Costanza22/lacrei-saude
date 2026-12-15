@@ -14,3 +14,21 @@ main { min-height: 60vh; }
 .skip { position: absolute; left: 1rem; top: -8rem; background: white; padding: 1rem; z-index: 2; }
 .skip:focus { top: 1rem; }
 @media (max-width: 359px) { .wrap { width: calc(100% - 2rem); } }
+
+html.contraste { color-scheme: dark; }
+html.contraste :is(body, header, footer, main, dialog, body *:not(svg, svg *, img, picture, dialog:not([open]))) {
+  background: #080808 !important;
+  color: white !important;
+  border-color: white !important;
+  box-shadow: none !important;
+}
+html.contraste body :is(a, button, summary, a *, button *, summary *) {
+  color: #ffe875 !important;
+  text-decoration: underline;
+}
+html.contraste :is(input, select) { accent-color: #ffe875; }
+html.contraste input::placeholder { color: white; }
+html.contraste img { background: white; }
+html.contraste :focus-visible { outline-color: #ffe875 !important; }
+html.contraste label:has(:checked), html.contraste [aria-pressed="true"] { outline: 2px solid #ffe875; }
+html.contraste .marcador::after { background: linear-gradient(to right,#ffe875 var(--progresso,50%),#555 0) !important; }
