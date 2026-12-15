@@ -4,7 +4,7 @@ import { useId, useRef } from "react";
 import styled from "styled-components";
 import { Heart, MapPin, Stethoscope, X } from "lucide-react";
 import type { Perfil } from "@/lib/busca";
-import { Button, Quiet } from "./ui";
+import { Button, Dialogo, Quiet } from "./ui";
 
 const Card = styled.article`
   display: flex;
@@ -31,15 +31,7 @@ const Card = styled.article`
   label:has(:disabled) { cursor: not-allowed; color: #526d65; }
   label { display: flex; gap: .5rem; align-items: center; min-height: 44px; cursor: pointer; }
   label input { margin: 0; width: 1.2rem; height: 1.2rem; accent-color: #007756; }
-  dialog {
-    width: min(92%, 28rem);
-    padding: 2rem;
-    border: none;
-    border-radius: 1rem;
-    color: inherit;
-    &::backdrop { background: #06281ecc; }
-    p { margin-block: 1rem; }
-  }
+  dialog p { margin-block: 1rem; }
 `;
 
 type Props = {
@@ -65,9 +57,7 @@ export function PerfilCard({ perfil, salvo, alternar, selecionado, limite, compa
       </div>
       <h2>{perfil.nome}</h2>
       <small>{perfil.pronomes}</small>
-      <p><Stethoscope size={18} aria-hidden />{perfil.area}</p>
-      <p><MapPin size={18} aria-hidden />{perfil.cidade}</p>
-      <p>{perfil.bio}</p>
+      <ResumoPerfil perfil={perfil} />
       <Quiet aria-label={`Ver perfil de ${perfil.nome}`} onClick={() => modal.current?.showModal()}>
         Ver perfil
       </Quiet>
@@ -76,13 +66,23 @@ export function PerfilCard({ perfil, salvo, alternar, selecionado, limite, compa
           aria-label={`Comparar ${perfil.nome}`} onChange={comparar} />
         Comparar
       </label>
-      <dialog ref={modal} aria-labelledby={titulo}>
+      <Dialogo ref={modal} aria-labelledby={titulo}>
         <h2 id={titulo}>{perfil.nome}</h2>
         <p>{perfil.area} · {perfil.modo} · {perfil.cidade}</p>
         <p>{perfil.bio}</p>
         <p>Perfil fictício para demonstração. Não há agendamento.</p>
         <Button onClick={() => modal.current?.close()}><X aria-hidden size={18}/>Fechar</Button>
-      </dialog>
+      </Dialogo>
     </Card>
+  );
+}
+
+export function ResumoPerfil({ perfil }: { perfil: Perfil }) {
+  return (
+    <>
+      <p><Stethoscope size={18} aria-hidden />{perfil.area}</p>
+      <p><MapPin size={18} aria-hidden />{perfil.cidade}</p>
+      <p>{perfil.bio}</p>
+    </>
   );
 }

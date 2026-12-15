@@ -5,7 +5,7 @@ import { usePreferencias } from "@/lib/providers";
 import styled from "styled-components";
 import Link from "next/link";
 import { areas, buscar } from "@/lib/busca";
-import { PerfilCard } from "./Perfil";
+import { PerfilCard, ResumoPerfil } from "./Perfil";
 import { Quiet } from "./ui";
 
 const Section = styled.section`
@@ -130,10 +130,8 @@ export default function Busca() {
           {dupla.map(p => (
             <div key={p.id}>
               <strong>{p.nome}</strong>
-              <p>{p.area}</p>
               <p>{p.modo}</p>
-              <p>{p.cidade}</p>
-              <p>{p.bio}</p>
+              <ResumoPerfil perfil={p} />
               <Quiet aria-label={`Remover ${p.nome} da comparação`} onClick={() => comparar(p.id)}>Remover</Quiet>
             </div>
           ))}

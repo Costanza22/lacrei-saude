@@ -29,3 +29,15 @@ export const Quiet = styled.button`
   text-underline-offset: .25em;
   font-weight: 700;
 `;
+
+export const Dialogo = styled.dialog`
+  width: min(92%, 28rem);
+  max-height: 90dvh;
+  padding: clamp(1rem, 4vw, 2rem);
+  color: ${({theme}) => theme.colors.primaryDark};
+  border: 1px solid ${({theme}) => theme.colors.primaryHover};
+  border-radius: 1rem;
+  overflow-wrap: anywhere;
+  &::backdrop { background: #002c22aa; }
+  h2 { font-size: ${({theme}) => theme.typography.fontSize.headlineSm}; }
+`;

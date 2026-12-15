@@ -3,16 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Accessibility, X } from "lucide-react";
 import styled from "styled-components";
-import { Quiet } from "./ui";
+import { Dialogo, Quiet } from "./ui";
 
-const Painel = styled.dialog`
+const Painel = styled(Dialogo)`
   width: min(92%,24rem);
-  color: #014c37;
-  padding: 1.25rem;
-  border: 1px solid #007756;
-  border-radius: 1rem;
-  &::backdrop { background: #002c22aa; }
-  h2 { font-size: 1.5rem; }
   div, label { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
   label { min-height: 48px; cursor: pointer; }
   input { width: 22px; height: 22px; accent-color: #007756; }
