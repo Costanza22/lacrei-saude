@@ -12,7 +12,20 @@ Como encontrar atendimento em uma cidade, comparar opções e consultar um perfi
 
 > Os seis perfis são fictícios. A demonstração funciona sem cadastro e não realiza agendamentos. Os termos de busca ficam no navegador.
 
-[Como executar](#execução-local) · [Decisões de projeto](#decisões-de-projeto) · [Testes e acessibilidade](#testes-e-acessibilidade) · [Uso de IA e aprendizado](#uso-de-ia-e-refatoração) · [Deploy](#deploy-no-github-pages)
+[Extras](#extras) · [Como executar](#execução-local) · [Decisões de projeto](#decisões-de-projeto) · [Testes e acessibilidade](#testes-e-acessibilidade) · [Uso de IA e aprendizado](#uso-de-ia-e-refatoração) · [Deploy](#deploy-no-github-pages)
+
+## Extras
+
+Além dos requisitos do desafio, implementei recursos para que a pessoa possa explorar opções no próprio ritmo e retomar uma escolha.
+
+| Recurso | Como experimentar |
+| --- | --- |
+| Busca guiada | Escolha uma área e avance. Use **Voltar** para rever a resposta ou confira quantos perfis combinam com as duas escolhas antes de abrir a lista. |
+| Comparação entre buscas | Na [busca sem filtros](https://costanza22.github.io/lacrei-saude/profissionais/), marque **Comparar** em Camila Moraes. Digite `Recife` e marque Rafael Lima. Os dois aparecem lado a lado, mesmo com Camila fora do filtro atual. |
+| Favoritos neste navegador | Marque o coração, recarregue a página e abra **Só favoritos**. Para remover o perfil, desmarque o coração. Apenas os identificadores dos perfis ficam no `localStorage`. |
+| Busca sem acentos | Digite `sao paulo` para encontrar perfis de São Paulo. |
+
+Também automatizei a verificação de lint, testes e build antes de cada [publicação no GitHub Pages](./.github/workflows/pages.yml). A [auditoria mobile](./.github/workflows/auditoria.yml) pode ser executada separadamente pelo GitHub Actions.
 
 ## Como testar a busca
 
