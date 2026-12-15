@@ -16,7 +16,9 @@ Como encontrar atendimento em uma cidade, comparar opções e consultar um perfi
 
 ## Como testar a busca
 
-Na página inicial, abra uma das dúvidas frequentes ou selecione **Encontrar profissionais**. Os resultados mudam conforme você preenche os filtros.
+Na página inicial, escolha **Nutrição** e **Online**. O link muda para **Ver 1 perfil** e leva ao resultado de João Luz. Use o coração para salvar o perfil e **Só favoritos** para consultar sua lista. Selecione **Limpar filtros** antes de seguir o roteiro abaixo.
+
+Escolhi mostrar a quantidade de perfis já na primeira página para que a pessoa possa ajustar suas escolhas antes de avançar. O contexto do React mantém especialidade e formato durante a navegação interna. Recarregar a página reinicia os filtros. Apenas os identificadores dos perfis fictícios marcados como favoritos ficam no `localStorage` deste navegador.
 
 | Ação | Resultado esperado |
 | --- | --- |
@@ -62,16 +64,18 @@ O [arquivo JSON](./data/profissionais.json) simula a resposta de uma API. A [fun
 | Comando | Verificação |
 | --- | --- |
 | `npm run lint` | Analisa o código com ESLint. |
-| `npm test` | Executa os sete testes com Vitest e jsdom. |
+| `npm test` | Executa os nove testes com Vitest e jsdom. |
 | `npm run build` | Verifica os tipos e gera a versão de produção. |
 
 Os [cinco testes de componentes](./tests/componentes.test.tsx) usam React Testing Library para verificar o destino do link de busca, o primeiro foco no cabeçalho, a navegação pelo rodapé, a expansão das dúvidas e a combinação e limpeza dos filtros.
 
 Os [dois testes com o leitor virtual Guidepup](./tests/leitura.test.tsx) verificam a ordem de leitura, a contagem após aplicar um filtro e o conteúdo acessível do diálogo. Como o jsdom não reproduz a abertura nativa do diálogo, a navegação por teclado também foi verificada no site publicado.
 
+Na versão com favoritos, repeti os testes com o leitor virtual Guidepup e verifiquei no navegador a seleção por teclado, a abertura com Enter e o retorno do foco com Esc. Os [testes da jornada](./tests/jornada.test.tsx) cobrem a passagem das escolhas para a busca e a persistência e remoção de favoritos.
+
 ### Teste com o Narrador do Windows
 
-A verificação foi feita no Google Chrome com o Narrador do Windows ativado. Para reproduzi-la, abra a busca e siga os passos abaixo.
+Antes da inclusão dos favoritos, a verificação foi feita no Google Chrome com o Narrador do Windows ativado. Para reproduzi-la, abra a busca e siga os passos abaixo.
 
 | Ação | Resultado observado |
 | --- | --- |
@@ -84,11 +88,11 @@ Também foram verificadas as duas rotas em 320, 375, 768 e 1280 px, sem rolagem 
 
 ### Lighthouse mobile
 
-Resultados da [auditoria realizada no GitHub Actions](https://github.com/Costanza22/lacrei-saude/actions/runs/49434720332) com Lighthouse 13.8.0.
+Resultados da [auditoria realizada no GitHub Actions](https://github.com/Costanza22/lacrei-saude/actions/runs/49437382501) com Lighthouse 13.8.0.
 
 | Página | Desempenho | Acessibilidade |
 | --- | ---: | ---: |
-| Início | 95 | 100 |
+| Início | 100 | 100 |
 | Busca de profissionais | 100 | 100 |
 | Mínimo do desafio | 80 | 90 |
 
