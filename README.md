@@ -49,7 +49,9 @@ Usei o **App Router do Next.js** para compartilhar o cabeçalho, o rodapé e o t
 
 O Marsha Design System orientou a paleta Emerald e a escala tipográfica. Reuni cores, pesos e tamanhos em um [tema tipado](./styles/theme.ts) para reutilizá-los com **TypeScript e Styled Components**. O [registro de estilos](./lib/registry.tsx) inclui o CSS no HTML durante a renderização, e o [ThemeProvider](./lib/providers.tsx) disponibiliza o tema aos componentes.
 
-Em telas menores, os links do cabeçalho exibem apenas ícones e mantêm os nomes acessíveis. A grade ajusta o número de colunas ao espaço disponível. A interface usa a fonte Nunito hospedada localmente, ícones Lucide e o nome da marca em texto. A [ilustração original em SVG](./public/acolhimento.svg) carrega de imediato por aparecer na primeira tela.
+O cabeçalho usa as versões compacta e horizontal da marca, conforme a largura da tela. No celular, os ícones de ajuda e busca mantêm seus nomes acessíveis. O rodapé organiza os links por assunto e inclui um atalho para voltar ao topo. Os arquivos da marca vêm do [site institucional da Lacrei Saúde](https://lacreisaude.com.br/). A tipografia usa Nunito local e os ícones são do Lucide.
+
+A [ilustração principal](./public/acolhimento.svg) e a marca do cabeçalho aparecem na primeira tela e carregam de imediato. A [marca do rodapé](./public/marca-rodape.svg) usa `next/image` com `loading="lazy"` e dimensões definidas. Assim, o navegador pode adiar a transferência até a imagem se aproximar da área visível sem deslocar o conteúdo.
 
 ### Busca com dados simulados
 
@@ -60,18 +62,29 @@ O [arquivo JSON](./data/profissionais.json) simula a resposta de uma API. A [fun
 | Comando | Verificação |
 | --- | --- |
 | `npm run lint` | Analisa o código com ESLint. |
-| `npm test` | Executa os seis testes com Vitest e jsdom. |
+| `npm test` | Executa os sete testes com Vitest e jsdom. |
 | `npm run build` | Verifica os tipos e gera a versão de produção. |
 
 Os [cinco testes de componentes](./tests/componentes.test.tsx) usam React Testing Library para verificar o destino do link de busca, o primeiro foco no cabeçalho, a navegação pelo rodapé, a expansão das dúvidas e a combinação e limpeza dos filtros.
 
-O [sexto teste](./tests/leitura.test.tsx) usa o leitor virtual Guidepup para verificar a ordem de leitura do atalho, da ajuda, dos filtros e do primeiro perfil. **Ainda falta validar com NVDA ou VoiceOver** o anúncio dos resultados e do título do diálogo.
+Os [dois testes com o leitor virtual Guidepup](./tests/leitura.test.tsx) verificam a ordem de leitura, a contagem após aplicar um filtro e o conteúdo acessível do diálogo. Como o jsdom não reproduz a abertura nativa do diálogo, a navegação por teclado também foi verificada no site publicado.
 
-No navegador, as duas páginas foram verificadas em **320, 375, 768 e 1280 px**, sem rolagem horizontal. Também foram conferidos o uso de **Enter** nas dúvidas frequentes e o retorno do foco ao fechar um perfil com **Esc**.
+### Teste com o Narrador do Windows
+
+A verificação foi feita no Google Chrome com o Narrador do Windows ativado. Para reproduzi-la, abra a busca e siga os passos abaixo.
+
+| Ação | Resultado observado |
+| --- | --- |
+| Navegar com Tab e Shift+Tab | O Narrador leu “Nome, cidade ou especialidade” e identificou “Especialidade” como caixa de combinação. |
+| Pesquisar `Recife` e substituir por `Camila` | A contagem anunciada mudou de “dois perfis” para “um perfil”. |
+| Ir até **Ver perfil** e pressionar Enter | O leitor anunciou “Ver perfil de Camila Moraes”, identificou a caixa de diálogo pelo nome e leu o botão **Fechar**. |
+| Pressionar Esc | O diálogo fechou. Uma verificação do foco no navegador confirmou o retorno ao botão que abriu o perfil. |
+
+Também foram verificadas as duas rotas em 320, 375, 768 e 1280 px, sem rolagem horizontal. Na página inicial, Enter expande uma pergunta. No rodapé, **Voltar ao topo** move o foco para o cabeçalho.
 
 ### Lighthouse mobile
 
-Resultados da [auditoria realizada no GitHub Actions](https://github.com/Costanza22/lacrei-saude/actions/runs/49430183883) com Lighthouse 13.8.0.
+Resultados da [auditoria realizada no GitHub Actions](https://github.com/Costanza22/lacrei-saude/actions/runs/49434720332) com Lighthouse 13.8.0.
 
 | Página | Desempenho | Acessibilidade |
 | --- | ---: | ---: |
