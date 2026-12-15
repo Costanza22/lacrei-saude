@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import styled from "styled-components";
 import { ArrowRight, MessagesSquare, Apple, Stethoscope, Compass, Video, MapPin, Sparkles } from "lucide-react";
@@ -73,9 +73,16 @@ export default function Home() {
   const titulo = useRef<HTMLHeadingElement>(null);
   const total = buscar("", area, modo).length;
 
+  const ultimaEtapa = useRef(final);
+  useLayoutEffect(() => {
+    if (ultimaEtapa.current !== final) {
+      titulo.current?.focus();
+      ultimaEtapa.current = final;
+    }
+  }, [final]);
+
   function mudarEtapa() {
     setFinal(!final);
-    requestAnimationFrame(() => titulo.current?.focus());
   }
 
   return (

@@ -26,7 +26,9 @@ test("da escolha ao perfil, favoritos e comparação", async ({ page }) => {
   await page.goto("./");
   await page.getByRole("radio", { name: "Psicologia" }).check();
   await page.getByRole("button", { name: "Continuar" }).click();
+  await expect(page.getByRole("heading", { name: "Como prefere o atendimento?" })).toBeFocused();
   await page.getByRole("link", { name: "Ver 2 perfis" }).press("Enter");
+  await expect(page).toHaveURL(/\/profissionais\/$/);
   await expect(page.getByRole("article")).toHaveCount(2);
   await page.getByRole("button", { name: "Favoritar Camila Moraes" }).click();
   for (const nome of ["Camila Moraes", "Marina Reis"]) await page.getByLabel("Comparar " + nome).check();
@@ -48,4 +50,3 @@ test("endereço inexistente responde 404 e permite voltar", async ({ page }) => 
   await page.getByRole("link", { name: "Voltar ao início" }).click();
   await expect(page.getByRole("heading", { name: "Minha jornada de cuidado" })).toBeVisible();
 });
-
