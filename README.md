@@ -136,15 +136,13 @@ Também foram verificadas as dez rotas em 320, 375, 768 e 1280 px, sem rolagem h
 
 ### Lighthouse mobile
 
-Resultados da [auditoria realizada no GitHub Actions](https://github.com/Costanza22/lacrei-saude/actions/runs/49440972471) com Lighthouse 13.8.0.
+Na [auditoria mobile de 15/12/2026](https://github.com/Costanza22/lacrei-saude/actions/runs/49531114931), o Lighthouse 13.8.0 avaliou as duas páginas principais publicadas no GitHub Pages após a inclusão dos extras.
 
 | Página | Desempenho | Acessibilidade |
 | --- | ---: | ---: |
-| Início | 83 | 100 |
+| Início | 99 | 100 |
 | Busca de profissionais | 100 | 100 |
-
-A página inicial passou de 81 na [medição anterior](https://github.com/Costanza22/lacrei-saude/actions/runs/49439736211) para 83 nesta execução, acima da meta de 80. Como a pontuação varia por execução, vale repetir a auditoria após mudanças de imagens, fontes ou scripts. A medição cobre as duas páginas principais.
-| Mínimo do desafio | 80 | 90 |
+| **Mínimo do desafio** | **80** | **90** |
 
 As notas podem variar. Para repetir a medição, aguarde a conclusão do deploy e selecione **Run workflow** em [Lighthouse mobile](https://github.com/Costanza22/lacrei-saude/actions/workflows/auditoria.yml).
 
