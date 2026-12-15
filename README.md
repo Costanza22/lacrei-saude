@@ -28,7 +28,7 @@ Além dos requisitos do desafio, implementei recursos para que a pessoa possa ex
 | Testes de ponta a ponta | O [Playwright](./e2e/jornada.spec.ts) testa o menu no celular, a jornada com comparação e favoritos e o retorno a partir de uma resposta HTTP 404. Uma falha impede o deploy. |
 | Indicadores do GitHub Actions | Os selos no topo abrem o histórico de testes e publicação e o da auditoria mobile. O selo do Lighthouse indica a execução da auditoria. As notas estão na seção de testes. |
 | Busca guiada | Escolha uma área e avance. Use **Voltar** para rever a resposta ou confira quantos perfis combinam com as duas escolhas antes de abrir a lista. |
-| Comparação entre buscas | Na [busca sem filtros](https://costanza22.github.io/lacrei-saude/profissionais/), marque **Comparar** em Camila Moraes. Digite `Recife` e marque Rafael Lima. Os dois aparecem lado a lado, mesmo com Camila fora do filtro atual. |
+| Comparação entre buscas | Na [busca sem filtros](https://costanza22.github.io/lacrei-saude/profissionais/), marque **Comparar** em Camila Moraes. Digite `Recife` e marque Rafael Lima. Os dois continuam na comparação, mesmo com Camila fora do filtro atual. |
 | Favoritos neste navegador | Marque o coração, recarregue a página e abra **Só favoritos**. Para remover o perfil, desmarque o coração. Apenas os identificadores dos perfis ficam no `localStorage`. |
 | Busca sem acentos | Digite `sao paulo` para encontrar perfis de São Paulo. |
 
@@ -65,11 +65,13 @@ Abra [a página inicial](http://localhost:3000) ou [a busca](http://localhost:30
 
 ### Duas páginas principais e oito de apoio
 
-A jornada divide as escolhas em duas etapas. No painel, **Comparar** coloca dois perfis lado a lado. A seleção permanece ao trocar de cidade ou especialidade, mesmo quando um perfil sai dos resultados. Use **Remover** para trocar uma das pessoas.
+A jornada divide as escolhas em duas etapas. No painel, **Comparar** exibe dois perfis lado a lado em telas largas e um abaixo do outro em telas pequenas. A seleção permanece ao trocar de cidade ou especialidade, mesmo quando um perfil sai dos resultados. Use **Remover** para trocar uma das pessoas.
 
 O rodapé reúne [contato](./app/contato/page.tsx), apresentação, propósito, acessibilidade, central de dúvidas e três páginas de segurança e privacidade. Os textos descrevem esta demonstração. Os documentos oficiais ficam identificados como links externos.
 
 Usei o **App Router do Next.js** para compartilhar o cabeçalho, o rodapé e o tema no [layout principal](./app/layout.tsx). Ao navegar entre o [início](./app/page.tsx) e a [busca](./app/profissionais/page.tsx), o conteúdo de `children` muda e a navegação permanece disponível. Os detalhes de cada perfil abrem em um [diálogo nativo](./components/Perfil.tsx), preservando os filtros e a posição na lista.
+
+Os cartões e a comparação usam o mesmo [ResumoPerfil](./components/Perfil.tsx) para exibir especialidade, cidade e descrição. As janelas de perfil e de leitura compartilham [Dialogo](./components/ui.tsx). Cada especialidade mantém a mesma cor ao filtrar a lista e continua identificada por texto.
 
 ### Identidade visual e responsividade
 
@@ -98,6 +100,10 @@ Os [dois testes com o leitor virtual Guidepup](./tests/leitura.test.tsx) verific
 Na versão com favoritos, repeti os testes com o leitor virtual Guidepup e verifiquei no navegador a seleção por teclado, a abertura com Enter e o retorno do foco com Esc. Os [testes da jornada](./tests/jornada.test.tsx) cobrem a passagem das escolhas para a busca e a persistência e remoção de favoritos.
 
 ### Playwright no build do GitHub Pages
+
+A suíte tem 16 testes de navegador. Além dos três fluxos de uso, os [13 testes de acessibilidade](./e2e/acessibilidade.spec.ts) verificam as dez páginas e a resposta 404 em 320 px, o teclado, o foco e os diálogos. O axe analisa também a comparação e o alto contraste com fonte a 130%.
+
+O axe detectou que os nomes acessíveis dos botões de fonte omitiam A+ e A−. Incluí os símbolos no início dos nomes e repeti a suíte. Os testes automáticos complementam a avaliação manual e não certificam conformidade integral com as WCAG.
 
 Após instalar as dependências, execute no PowerShell, na raiz do projeto.
 
@@ -136,11 +142,11 @@ Também foram verificadas as dez rotas em 320, 375, 768 e 1280 px, sem rolagem h
 
 ### Lighthouse mobile
 
-Na [auditoria mobile de 15/12/2026](https://github.com/Costanza22/lacrei-saude/actions/runs/49531114931), o Lighthouse 13.8.0 avaliou as duas páginas principais publicadas no GitHub Pages após a inclusão dos extras.
+Na [auditoria mobile de 15/12/2026](https://github.com/Costanza22/lacrei-saude/actions/runs/49533270571), o Lighthouse 13.8.0 avaliou as duas páginas principais publicadas no GitHub Pages após o refinamento dos cartões e dos ajustes de leitura.
 
 | Página | Desempenho | Acessibilidade |
 | --- | ---: | ---: |
-| Início | 99 | 100 |
+| Início | 98 | 100 |
 | Busca de profissionais | 100 | 100 |
 | **Mínimo do desafio** | **80** | **90** |
 
