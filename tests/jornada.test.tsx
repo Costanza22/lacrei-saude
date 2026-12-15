@@ -34,3 +34,17 @@ test("favoritos persistem e podem ser removidos", async () => {
   expect(screen.getByRole("status").textContent).toBe("0 perfis");
 });
 
+
+test("a comparação preserva escolhas entre filtros e limita a dois perfis", async () => {
+  const user = userEvent.setup();
+  render(<Providers><Busca /></Providers>);
+  const marcar = (nome: string) => screen.getByRole("checkbox", { name: "Comparar " + nome });
+  await user.click(marcar("Camila Moraes"));
+  await user.type(screen.getByRole("searchbox"), "recife");
+  await user.click(marcar("Rafael Lima"));
+  const painel = screen.getByRole("region", { name: "Comparação de profissionais" });
+  expect(painel.textContent).toMatch(/Camila Moraes.*Rafael Lima/);
+  expect(marcar("João Luz").hasAttribute("disabled")).toBe(true);
+  await user.click(screen.getByRole("button", { name: "Remover Camila Moraes da comparação" }));
+  expect(marcar("João Luz").hasAttribute("disabled")).toBe(false);
+});
