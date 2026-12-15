@@ -1,4 +1,4 @@
-<img src="./public/acolhimento.svg" align="right" width="210" alt="" />
+<img src="./public/jornada.svg" align="right" width="210" alt="" />
 
 # Lacrei Saúde
 
@@ -16,7 +16,7 @@ Como encontrar atendimento em uma cidade, comparar opções e consultar um perfi
 
 ## Como testar a busca
 
-Na página inicial, escolha **Nutrição** e **Online**. O link muda para **Ver 1 perfil** e leva ao resultado de João Luz. Use o coração para salvar o perfil e **Só favoritos** para consultar sua lista. Selecione **Limpar filtros** antes de seguir o roteiro abaixo.
+Na página inicial, escolha **Nutrição**, selecione **Continuar** e marque **Online**. O link muda para **Ver 1 perfil** e leva ao resultado de João Luz. Use o coração para salvar o perfil e **Só favoritos** para consultar sua lista. Selecione **Limpar filtros** antes de seguir o roteiro abaixo.
 
 Escolhi mostrar a quantidade de perfis já na primeira página para que a pessoa possa ajustar suas escolhas antes de avançar. O contexto do React mantém especialidade e formato durante a navegação interna. Recarregar a página reinicia os filtros. Apenas os identificadores dos perfis fictícios marcados como favoritos ficam no `localStorage` deste navegador.
 
@@ -43,7 +43,11 @@ Abra [a página inicial](http://localhost:3000) ou [a busca](http://localhost:30
 
 ## Decisões de projeto
 
-### Duas páginas, uma navegação
+### Duas páginas principais e oito de apoio
+
+A jornada divide as escolhas em duas etapas. No painel, **Comparar** coloca dois perfis lado a lado. A seleção permanece ao trocar de cidade ou especialidade, mesmo quando um perfil sai dos resultados. Use **Remover** para trocar uma das pessoas.
+
+O rodapé reúne [contato](./app/contato/page.tsx), apresentação, propósito, acessibilidade, central de dúvidas e três páginas de segurança e privacidade. Os textos descrevem esta demonstração. Os documentos oficiais ficam identificados como links externos.
 
 Usei o **App Router do Next.js** para compartilhar o cabeçalho, o rodapé e o tema no [layout principal](./app/layout.tsx). Ao navegar entre o [início](./app/page.tsx) e a [busca](./app/profissionais/page.tsx), o conteúdo de `children` muda e a navegação permanece disponível. Os detalhes de cada perfil abrem em um [diálogo nativo](./components/Perfil.tsx), preservando os filtros e a posição na lista.
 
@@ -64,7 +68,7 @@ O [arquivo JSON](./data/profissionais.json) simula a resposta de uma API. A [fun
 | Comando | Verificação |
 | --- | --- |
 | `npm run lint` | Analisa o código com ESLint. |
-| `npm test` | Executa os nove testes com Vitest e jsdom. |
+| `npm test` | Executa os dez testes com Vitest e jsdom. |
 | `npm run build` | Verifica os tipos e gera a versão de produção. |
 
 Os [cinco testes de componentes](./tests/componentes.test.tsx) usam React Testing Library para verificar o destino do link de busca, o primeiro foco no cabeçalho, a navegação pelo rodapé, a expansão das dúvidas e a combinação e limpeza dos filtros.
@@ -84,16 +88,18 @@ Antes da inclusão dos favoritos, a verificação foi feita no Google Chrome com
 | Ir até **Ver perfil** e pressionar Enter | O leitor anunciou “Ver perfil de Camila Moraes”, identificou a caixa de diálogo pelo nome e leu o botão **Fechar**. |
 | Pressionar Esc | O diálogo fechou. Uma verificação do foco no navegador confirmou o retorno ao botão que abriu o perfil. |
 
-Também foram verificadas as duas rotas em 320, 375, 768 e 1280 px, sem rolagem horizontal. Na página inicial, Enter expande uma pergunta. No rodapé, **Voltar ao topo** move o foco para o cabeçalho.
+Também foram verificadas as dez rotas em 320, 375, 768 e 1280 px, sem rolagem horizontal. Na página inicial, Enter expande uma pergunta. No rodapé, **Voltar ao topo** move o foco para o cabeçalho.
 
 ### Lighthouse mobile
 
-Resultados da [auditoria realizada no GitHub Actions](https://github.com/Costanza22/lacrei-saude/actions/runs/49437382501) com Lighthouse 13.8.0.
+Resultados da [auditoria realizada no GitHub Actions](https://github.com/Costanza22/lacrei-saude/actions/runs/49439736211) com Lighthouse 13.8.0.
 
 | Página | Desempenho | Acessibilidade |
 | --- | ---: | ---: |
-| Início | 100 | 100 |
+| Início | 81 | 100 |
 | Busca de profissionais | 100 | 100 |
+
+A página inicial ficou um ponto acima da meta de desempenho de 80. Como a pontuação varia por execução, vale repetir a auditoria após mudanças de imagens, fontes ou scripts. A medição cobre as duas páginas principais.
 | Mínimo do desafio | 80 | 90 |
 
 As notas podem variar. Para repetir a medição, aguarde a conclusão do deploy e selecione **Run workflow** em [Lighthouse mobile](https://github.com/Costanza22/lacrei-saude/actions/workflows/auditoria.yml).
@@ -118,7 +124,7 @@ Na etapa de implementação, pedi à IA que desenvolvesse as páginas, os filtro
 
 ## Deploy no GitHub Pages
 
-O [workflow de publicação](./.github/workflows/pages.yml) instala as dependências, executa o lint e os testes e gera o site estático em `out/`. A configuração usa `GITHUB_PAGES=true` e `NEXT_PUBLIC_BASE_PATH=/lacrei-saude` para servir as duas rotas e a ilustração no subdiretório do projeto.
+O [workflow de publicação](./.github/workflows/pages.yml) instala as dependências, executa o lint e os testes e gera o site estático em `out/`. A configuração usa `GITHUB_PAGES=true` e `NEXT_PUBLIC_BASE_PATH=/lacrei-saude` para servir as dez rotas e as ilustrações no subdiretório do projeto.
 
 1. Em **Settings → Pages**, selecione **GitHub Actions** como fonte.
 2. Envie as alterações para `main` ou abra [Verificar e publicar](https://github.com/Costanza22/lacrei-saude/actions/workflows/pages.yml) e selecione **Run workflow**.
