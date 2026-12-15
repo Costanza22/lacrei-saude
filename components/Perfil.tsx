@@ -25,9 +25,10 @@ const Card = styled.article`
   p { display: flex; align-items: center; gap: .5rem; }
   span { background: #e3f6ef; color: #014c37; border-radius: 2rem; padding: .25rem .8rem; }
   button { margin-top: auto; }
-  .top { width: 100%; display: flex; align-items: center; gap: .75rem; }
+  .top { flex-wrap: wrap; width: 100%; display: flex; align-items: center; gap: .75rem; }
   .top b { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: #014c37; color: white; }
   .top button { margin-left: auto; min-width: 44px; display: grid; place-items: center; }
+  label:has(:disabled) { cursor: not-allowed; color: #526d65; }
   label { display: flex; gap: .5rem; align-items: center; min-height: 44px; cursor: pointer; }
   label input { margin: 0; width: 1.2rem; height: 1.2rem; accent-color: #007756; }
   dialog {

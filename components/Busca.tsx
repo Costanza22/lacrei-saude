@@ -29,7 +29,7 @@ const Section = styled.section`
   label { font-weight: 700; min-width: 0; }
   input,select { min-width: 0; }
   .status button[aria-pressed=true] { color: white; background: #014c37; padding: .5rem; border-radius: .5rem; }
-  input, select {
+  form input, form select {
     display: block;
     margin-top: .4rem;
     width: 100%;
@@ -39,7 +39,7 @@ const Section = styled.section`
     border-radius: .5rem;
     font-weight: 400;
   }
-  .status { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-block: 1rem; }
+  .status { gap: .5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-block: 1rem; }
 `;
 
 export default function Busca() {
@@ -124,7 +124,7 @@ export default function Busca() {
 
       </div>
       <section className="comparacao" aria-label="Comparação de profissionais">
-        <h2 aria-live="polite">Comparar perfis ({dupla.length} de 2)</h2>
+        <h2 aria-live="polite" aria-atomic="true">Comparar perfis ({dupla.length} de 2)</h2>
         {dupla.length < 2 && <p>{dupla.length ? "Escolha mais um perfil. Você pode mudar os filtros." : "Marque dois perfis para ver as diferenças lado a lado."}</p>}
         <div className="dupla">
           {dupla.map(p => (

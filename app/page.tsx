@@ -27,9 +27,10 @@ const Jornada = styled.section`
     background: linear-gradient(to right,#018762 var(--progresso,50%),#d5ede5 0); }
   .final { --progresso: 100%; }
   h2 { color: #014c37; margin-block: 1rem 1.5rem; }
-  label { display: flex; align-items: center; gap: .875rem; padding: .875rem;
-    border: 1px solid #69958a; border-radius: .75rem; margin-bottom: .75rem; cursor: pointer; }
+  label { display: flex; align-items: center; gap: 1rem; padding: 1rem;
+    border: 1px solid #526d65; border-radius: .75rem; margin-bottom: .75rem; cursor: pointer; }
   label:has(:checked) { background: #effaf6; box-shadow: inset 0 0 0 1px #007756; border-color: #007756; }
+  label:focus-within { outline: 3px solid #134e92; outline-offset: 3px; }
   label:hover { border-color: #014c37; }
   label svg { padding: .55rem; background: #d5ede5; border-radius: 50%; flex-shrink: 0; color: #014c37; }
   label:nth-child(2) svg { background: #eee6ff; }
@@ -86,13 +87,13 @@ export default function Home() {
             {final ? "Como prefere o atendimento?" : "Por onde quer começar?"}
           </h2>
           <div role="radiogroup" aria-labelledby="pergunta">
-            {etapas[final ? 1 : 0].map(([valor, descricao, Icon]) => {
+            {etapas[final ? 1 : 0].map(([valor, descricao, Icon], indice) => {
               const nome = valor || (final ? "Tanto faz" : "Todas as áreas");
               return (
                 <label key={nome}>
                   <Icon aria-hidden size={42} />
-                  <span><strong>{nome}</strong><small>{descricao}</small></span>
-                  <input type="radio" name={final ? "modo" : "area"} aria-label={nome}
+                  <span><strong>{nome}</strong><small id={`descricao-${indice}`}>{descricao}</small></span>
+                  <input type="radio" name={final ? "modo" : "area"} aria-label={nome} aria-describedby={`descricao-${indice}`}
                     checked={(final ? modo : area) === valor}
                     onChange={() => final ? setModo(valor) : setArea(valor)} />
                 </label>
