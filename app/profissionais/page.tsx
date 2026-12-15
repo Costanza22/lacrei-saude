@@ -1,6 +1,6 @@
 import Busca from "@/components/Busca";
 
-export const metadata = { title: "Encontrar profissionais" };
+export const metadata = { title: "Meu espaço de cuidado" };
 
 export default function Profissionais() {
   return (

@@ -10,14 +10,20 @@ import { Quiet } from "./ui";
 
 const Section = styled.section`
   padding-block: 2rem 4rem;
-  h1 { margin-block: 1rem; }
-  form, .grid {
+  h1 { margin-bottom: 1rem; }
+  .layout { display: grid; gap: 1.5rem; margin-top: 2rem; align-items: start; }
+  @media(min-width: 52rem) { .layout { grid-template-columns: 18rem minmax(0,1fr); } }
+  h1 { color: #014c37; }
+  .resumo { color: #014c37; font-size: 1.125rem; margin-bottom: .5rem; }
+  .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
     gap: 1.25rem;
   }
-  form { margin-top: 2rem; padding: 1.25rem; background: #effaf6; border-radius: 1rem; }
-  label { font-weight: 700; }
+  form { display: grid; gap: 1rem; min-width: 0; padding: 1.25rem; background: #effaf6; border-radius: 1rem; }
+  label { font-weight: 700; min-width: 0; }
+  input,select { min-width: 0; }
+  .status button[aria-pressed=true] { color: white; background: #014c37; padding: .5rem; border-radius: .5rem; }
   input, select {
     display: block;
     margin-top: .4rem;
@@ -72,9 +78,12 @@ export default function Busca() {
   return (
     <Section className="wrap">
       <Link href="/">← Rever minhas escolhas</Link>
-      <h1>Encontre seu cuidado</h1>
+      <h1>Meu espaço de cuidado</h1>
+      <p className="resumo"><strong>{area || "Todas as especialidades"}</strong> · {modo || "Online e presencial"}</p>
       <p>Explore perfis fictícios. Esta demonstração não realiza agendamentos.</p>
+      <div className="layout">
       <form role="search" aria-label="Filtros de profissionais" onSubmit={e => e.preventDefault()}>
+        <h2>Filtros</h2>
         <label>Nome, cidade ou especialidade
           <input type="search" placeholder="Ex. Curitiba" value={termo}
             onChange={e => setTermo(e.target.value)} />
@@ -92,18 +101,22 @@ export default function Busca() {
             <option>Presencial</option>
           </select>
         </label>
+        <Quiet onClick={limpar}>Limpar filtros</Quiet>
       </form>
+      <div>
       <div className="status">
         <strong role="status">{lista.length === 1 ? "1 perfil" : `${lista.length} perfis`}</strong>
         <Quiet aria-pressed={somenteSalvos} onClick={() => setSomenteSalvos(!somenteSalvos)}>
           {somenteSalvos ? "Mostrar todos" : "Só favoritos"} ({favoritos.length})
         </Quiet>
-        <Quiet onClick={limpar}>Limpar filtros</Quiet>
+
       </div>
       {aviso && <p role="alert">{aviso}</p>}
       {somenteSalvos && !favoritos.length ? <p>Use o coração nos perfis para criar sua lista de favoritos.</p> : lista.length === 0 && <p>Nenhum perfil encontrado. Tente outra cidade ou remova um filtro.</p>}
       <div className="grid">
         {lista.map(p => <PerfilCard key={p.id} perfil={p} salvo={favoritos.includes(p.id)} alternar={() => alternar(p.id)} />)}
+      </div>
+      </div>
       </div>
     </Section>
   );

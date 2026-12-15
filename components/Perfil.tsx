@@ -14,7 +14,12 @@ const Card = styled.article`
   border: 1px solid #c9e4dc;
   border-radius: 1rem;
   padding: 1.5rem;
-  background: white;
+  background: linear-gradient(#effaf6 5.5rem,white 5.5rem);
+  &:nth-child(3n+2) { background: linear-gradient(#f4eeff 5.5rem,white 5.5rem); }
+  &:nth-child(3n+3) { background: linear-gradient(#fff5df 5.5rem,white 5.5rem); }
+  h2 { margin-top: .75rem; color: #014c37; }
+  .top span { background: white; }
+  .top button:hover { color: #014c37; }
   h2 { font-size: 1.45rem; }
   small { font-size: .95rem; color: #475951; }
   p { display: flex; align-items: center; gap: .5rem; }
@@ -50,6 +55,7 @@ export function PerfilCard({ perfil, salvo, alternar }: { perfil: Perfil; salvo:
       <small>{perfil.pronomes}</small>
       <p><Stethoscope size={18} aria-hidden />{perfil.area}</p>
       <p><MapPin size={18} aria-hidden />{perfil.cidade}</p>
+      <p>{perfil.bio}</p>
       <Quiet aria-label={`Ver perfil de ${perfil.nome}`} onClick={() => modal.current?.showModal()}>
         Ver perfil
       </Quiet>
