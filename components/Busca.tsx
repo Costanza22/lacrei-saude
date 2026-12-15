@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { usePreferencias } from "@/lib/providers";
 import styled from "styled-components";
 import Link from "next/link";
 import { areas, buscar } from "@/lib/busca";
@@ -32,8 +33,7 @@ const Section = styled.section`
 
 export default function Busca() {
   const [termo, setTermo] = useState("");
-  const [area, setArea] = useState("");
-  const [modo, setModo] = useState("");
+  const { area, modo, setArea, setModo } = usePreferencias();
   const lista = buscar(termo, area, modo);
 
   function limpar() {
@@ -77,3 +77,4 @@ export default function Busca() {
     </Section>
   );
 }
+
