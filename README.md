@@ -55,9 +55,9 @@ Usei o **App Router do Next.js** para compartilhar o cabeçalho, o rodapé e o t
 
 O Marsha Design System orientou a paleta Emerald e a escala tipográfica. Reuni cores, pesos e tamanhos em um [tema tipado](./styles/theme.ts) para reutilizá-los com **TypeScript e Styled Components**. O [registro de estilos](./lib/registry.tsx) inclui o CSS no HTML durante a renderização, e o [ThemeProvider](./lib/providers.tsx) disponibiliza o tema aos componentes.
 
-O cabeçalho usa as versões compacta e horizontal da marca, conforme a largura da tela. No celular, os ícones de ajuda e busca mantêm seus nomes acessíveis. O rodapé organiza os links por assunto e inclui um atalho para voltar ao topo. Os arquivos da marca vêm do [site institucional da Lacrei Saúde](https://lacreisaude.com.br/). A tipografia usa Nunito local e os ícones são do Lucide.
+O cabeçalho usa as versões compacta e horizontal da marca, conforme a largura da tela. No celular, os ícones de ajuda e busca mantêm seus nomes acessíveis. O rodapé organiza os links por assunto e inclui um atalho para voltar ao topo. Os arquivos da marca vêm do [site institucional da Lacrei Saúde](https://lacreisaude.com.br/). O layout pré-carrega a fonte variável Nunito no subconjunto latino. Os links secundários do rodapé aguardam a navegação para carregar as rotas. Os ícones são do Lucide.
 
-A [ilustração principal](./public/acolhimento.svg) e a marca do cabeçalho aparecem na primeira tela e carregam de imediato. A [marca do rodapé](./public/marca-rodape.svg) usa `next/image` com `loading="lazy"` e dimensões definidas. Assim, o navegador pode adiar a transferência até a imagem se aproximar da área visível sem deslocar o conteúdo.
+A [ilustração principal](./public/jornada.svg) e a marca do cabeçalho aparecem na primeira tela e carregam de imediato. A [marca do rodapé](./public/marca-rodape.svg) usa `next/image` com `loading="lazy"` e dimensões definidas. Assim, o navegador pode adiar a transferência até a imagem se aproximar da área visível sem deslocar o conteúdo.
 
 ### Busca com dados simulados
 
@@ -106,21 +106,9 @@ As notas podem variar. Para repetir a medição, aguarde a conclusão do deploy 
 
 ## Uso de IA e Refatoração
 
-Durante o desenvolvimento, usei o ChatGPT e o Codex para estudar e aplicar fundamentos de front-end. Conforme surgiam dúvidas, fui pedindo explicações linha por linha, exemplos mais simples e exercícios. Depois, voltava ao código do projeto para entender onde aquele conceito aparecia e o que mudava na interface.
+Usei ChatGPT e Codex para desenvolver as páginas, os filtros, as ilustrações e os testes, configurar o deploy e revisar o README. Fui pedindo explicações linha por linha e exercícios para aplicar fundamentos de JavaScript, React e CSS, como desestruturação, `children` e o uso do tema nos componentes.
 
-### Como apliquei os fundamentos
-
-- **JavaScript.** Comecei praticando funções de seta e desestruturação com objetos simples. Depois, consegui entender como `({ theme }) => theme.colors.primary` extrai o tema das propriedades de um componente e retorna a cor usada no CSS.
-- **React.** Para entender `children`, pedi um exemplo com um cartão que recebia um título e um botão. No [layout da aplicação](./app/layout.tsx), reconheci a mesma ideia em outra escala. O conteúdo de cada página fica entre o cabeçalho e o rodapé, dentro do provider.
-- **CSS e Design System.** Consultei os valores do [tema](./styles/theme.ts) e pratiquei a troca da cor e do tamanho de um título. Usei `primaryDark` e `headlineXl` para aplicar o verde Emerald-80 e o tamanho de `3rem` sem repetir os valores no componente.
-
-Na etapa de implementação, pedi à IA que desenvolvesse as páginas, os filtros, a ilustração e os testes e configurasse a publicação. Também usei a ferramenta para revisar o README. Os exemplos abaixo mostram dois pontos em que foi preciso rever as sugestões iniciais.
-
-### O que mudou depois da validação
-
-**Tipagem do tema.** A primeira versão de `DefaultTheme` estendia um tipo sem declarar propriedades, o que gerou um erro no ESLint. Na [versão revisada](./styles/styled.d.ts), `colors` e `typography` usam os tipos extraídos diretamente do tema. Assim, o TypeScript acompanha as alterações nesses dois grupos.
-
-**Teclado nas dúvidas frequentes.** O teste com Enter em `summary` falhou no jsdom. Para separar o comportamento do ambiente simulado do comportamento da página, a [suíte automatizada](./tests/componentes.test.tsx) passou a verificar a expansão por clique. A ativação com Enter foi conferida no navegador real.
+A primeira tipagem do tema gerou um erro no ESLint. A [correção](./styles/styled.d.ts) passou a derivar as propriedades do próprio tema. Como o jsdom não reproduziu a abertura das dúvidas com Enter, o teste automatizado usa clique e a validação com teclado foi feita no navegador.
 
 ## Deploy no GitHub Pages
 
