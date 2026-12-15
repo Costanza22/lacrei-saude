@@ -2,6 +2,9 @@
 
 # Lacrei Saúde
 
+[![Testes e publicação](https://github.com/Costanza22/lacrei-saude/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/Costanza22/lacrei-saude/actions/workflows/pages.yml)
+[![Lighthouse mobile](https://github.com/Costanza22/lacrei-saude/actions/workflows/auditoria.yml/badge.svg?branch=main)](https://github.com/Costanza22/lacrei-saude/actions/workflows/auditoria.yml)
+
 **Desafio técnico de Front-end** · Next.js, TypeScript e Styled Components
 
 Como encontrar atendimento em uma cidade, comparar opções e consultar um perfil sem perder os filtros escolhidos? Essa foi a experiência que escolhi desenvolver para o desafio da Lacrei Saúde, com foco na comunidade LGBTQIAPN+ e na navegação por teclado.
@@ -20,12 +23,16 @@ Além dos requisitos do desafio, implementei recursos para que a pessoa possa ex
 
 | Recurso | Como experimentar |
 | --- | --- |
+| Ajustes de leitura | Abra o menu no cabeçalho, altere a fonte entre 90% e 130% ou ative o alto contraste. As escolhas acompanham a navegação. Use **Restaurar padrão** ou recarregue a página para redefini-las. |
+| Página 404 | Abra um [endereço inexistente](https://costanza22.github.io/lacrei-saude/endereco-inexistente/) e use os atalhos para voltar à jornada ou acessar a busca. |
+| Testes de ponta a ponta | O [Playwright](./e2e/jornada.spec.ts) testa o menu no celular, a jornada com comparação e favoritos e o retorno a partir de uma resposta HTTP 404. Uma falha impede o deploy. |
+| Indicadores do GitHub Actions | Os selos no topo abrem o histórico de testes e publicação e o da auditoria mobile. O selo do Lighthouse indica a execução da auditoria. As notas estão na seção de testes. |
 | Busca guiada | Escolha uma área e avance. Use **Voltar** para rever a resposta ou confira quantos perfis combinam com as duas escolhas antes de abrir a lista. |
 | Comparação entre buscas | Na [busca sem filtros](https://costanza22.github.io/lacrei-saude/profissionais/), marque **Comparar** em Camila Moraes. Digite `Recife` e marque Rafael Lima. Os dois aparecem lado a lado, mesmo com Camila fora do filtro atual. |
 | Favoritos neste navegador | Marque o coração, recarregue a página e abra **Só favoritos**. Para remover o perfil, desmarque o coração. Apenas os identificadores dos perfis ficam no `localStorage`. |
 | Busca sem acentos | Digite `sao paulo` para encontrar perfis de São Paulo. |
 
-Também automatizei a verificação de lint, testes e build antes de cada [publicação no GitHub Pages](./.github/workflows/pages.yml). A [auditoria mobile](./.github/workflows/auditoria.yml) pode ser executada separadamente pelo GitHub Actions.
+Também automatizei a verificação de lint, testes unitários, build e testes de ponta a ponta antes de cada [publicação no GitHub Pages](./.github/workflows/pages.yml). A [auditoria mobile](./.github/workflows/auditoria.yml) pode ser executada separadamente pelo GitHub Actions.
 
 ## Como testar a busca
 
@@ -89,6 +96,21 @@ Os [cinco testes de componentes](./tests/componentes.test.tsx) usam React Testin
 Os [dois testes com o leitor virtual Guidepup](./tests/leitura.test.tsx) verificam a ordem de leitura, a contagem após aplicar um filtro e o conteúdo acessível do diálogo. Como o jsdom não reproduz a abertura nativa do diálogo, a navegação por teclado também foi verificada no site publicado.
 
 Na versão com favoritos, repeti os testes com o leitor virtual Guidepup e verifiquei no navegador a seleção por teclado, a abertura com Enter e o retorno do foco com Esc. Os [testes da jornada](./tests/jornada.test.tsx) cobrem a passagem das escolhas para a busca e a persistência e remoção de favoritos.
+
+### Playwright no build do GitHub Pages
+
+Após instalar as dependências, execute no PowerShell, na raiz do projeto.
+
+```powershell
+npx playwright install chromium
+$env:GITHUB_PAGES = "true"
+$env:NEXT_PUBLIC_BASE_PATH = "/lacrei-saude"
+npm run build
+Remove-Item Env:GITHUB_PAGES, Env:NEXT_PUBLIC_BASE_PATH
+npm run test:e2e
+```
+
+O Playwright serve a pasta `out/` em um endereço local e encerra o servidor ao terminar. Para testar diretamente o site publicado, defina `$env:E2E_URL = "https://costanza22.github.io/lacrei-saude/"` antes do teste e use `Remove-Item Env:E2E_URL` depois.
 
 ### Teste com o Narrador do Windows
 
