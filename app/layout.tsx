@@ -4,8 +4,15 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Providers from "@/lib/providers";
 import StyledComponentsRegistry from "@/lib/registry";
-import "@fontsource-variable/nunito";
+import localFont from "next/font/local";
 import "./globals.css";
+
+const nunito = localFont({
+  src: "../node_modules/@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2",
+  weight: "200 1000",
+  display: "swap",
+  preload: true,
+});
 
 export const metadata: Metadata = {
   title: { default: "Lacrei Saúde", template: "%s | Lacrei Saúde" },
@@ -16,7 +23,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="pt-BR">
-      <body>
+      <body className={nunito.className}>
         <StyledComponentsRegistry>
           <Providers>
             <Header />
@@ -28,5 +35,3 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     </html>
   );
 }
-
-

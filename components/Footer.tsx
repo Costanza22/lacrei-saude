@@ -54,7 +54,7 @@ export default function Footer() {
     <Base>
       <div className="wrap">
         <div className="marca">
-            <Link href="/">
+            <Link prefetch={false} href="/">
               <Image src={(process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/marca-rodape.svg"}
                 width={170} height={48} alt="Lacrei Saúde" loading="lazy" />
             </Link>
@@ -65,20 +65,20 @@ export default function Footer() {
         <nav aria-label="Rodapé">
           <div>
             <strong><Sprout aria-hidden />Lacrei Saúde</strong>
-            <Link href="/quem-somos">Quem somos</Link>
-            <Link href="/nosso-proposito">Nosso propósito</Link>
-            <Link href="/acessibilidade">Acessibilidade</Link>
+            <Link prefetch={false} href="/quem-somos">Quem somos</Link>
+            <Link prefetch={false} href="/nosso-proposito">Nosso propósito</Link>
+            <Link prefetch={false} href="/acessibilidade">Acessibilidade</Link>
           </div>
           <div>
             <strong><HeartPulse aria-hidden />Saúde</strong>
-            <Link href="/profissionais">Encontrar profissionais</Link>
-            <Link href="/duvidas-frequentes">Dúvidas frequentes</Link>
+            <Link prefetch={false} href="/profissionais">Encontrar profissionais</Link>
+            <Link prefetch={false} href="/duvidas-frequentes">Dúvidas frequentes</Link>
           </div>
           <div>
             <strong><ShieldCheck aria-hidden />Segurança e privacidade</strong>
-            <Link href="/politica-de-privacidade">Política de privacidade</Link>
-            <Link href="/termos-de-uso">Termos de uso</Link>
-            <Link href="/direitos-de-titular">Direitos de titular</Link>
+            <Link prefetch={false} href="/politica-de-privacidade">Política de privacidade</Link>
+            <Link prefetch={false} href="/termos-de-uso">Termos de uso</Link>
+            <Link prefetch={false} href="/direitos-de-titular">Direitos de titular</Link>
           </div>
         </nav>
         <div className="note">
