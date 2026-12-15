@@ -2,17 +2,19 @@
 
 # Lacrei Saúde
 
-**Desafio técnico de Front-end**
+**Desafio técnico de Front-end** · Next.js, TypeScript e Styled Components
 
-Desenvolvi uma interface para ajudar pessoas LGBTQIAPN+ a encontrar profissionais de saúde por cidade, especialidade e modalidade de atendimento. O projeto explora como tornar essa busca acessível, inclusive para quem navega pelo teclado.
+Como encontrar atendimento em uma cidade, comparar opções e consultar um perfil sem perder os filtros escolhidos? Essa foi a experiência que escolhi desenvolver para o desafio da Lacrei Saúde, com foco na comunidade LGBTQIAPN+ e na navegação por teclado.
 
-[Início](https://costanza22.github.io/lacrei-saude/) · [Buscar profissionais](https://costanza22.github.io/lacrei-saude/profissionais/) · [Testes e publicação](https://github.com/Costanza22/lacrei-saude/actions/workflows/pages.yml)
+[**Acessar a demonstração**](https://costanza22.github.io/lacrei-saude/) · [Buscar profissionais](https://costanza22.github.io/lacrei-saude/profissionais/) · [Testes e publicação](https://github.com/Costanza22/lacrei-saude/actions/workflows/pages.yml)
 
 <br clear="right" />
 
 > Os seis perfis são fictícios. A demonstração funciona sem cadastro e não realiza agendamentos. Os termos de busca ficam no navegador.
 
-## Experimente o fluxo
+[Como executar](#execução-local) · [Decisões de projeto](#decisões-de-projeto) · [Testes e acessibilidade](#testes-e-acessibilidade) · [Uso de IA e aprendizado](#uso-de-ia-e-refatoração) · [Deploy](#deploy-no-github-pages)
+
+## Como testar a busca
 
 Na página inicial, abra uma das dúvidas frequentes ou selecione **Encontrar profissionais**. Os resultados mudam conforme você preenche os filtros.
 
@@ -81,12 +83,21 @@ As notas podem variar. Para repetir a medição, aguarde a conclusão do deploy 
 
 ## Uso de IA e Refatoração
 
-Usei ChatGPT e Codex durante o desenvolvimento e pedi explicações linha por linha dos trechos que estudamos. Quando tive dúvidas sobre `children`, funções de seta e desestruturação, pratiquei com objetos simples antes de aplicar esses conceitos ao tema. Um exemplo foi entender como `({ theme }) => theme.colors.primary` recebe as propriedades do componente, extrai o tema e retorna uma cor.
+Durante o desenvolvimento, usei o ChatGPT e o Codex para estudar e aplicar fundamentos de front-end. Conforme surgiam dúvidas, fui pedindo explicações linha por linha, exemplos mais simples e exercícios. Depois, voltava ao código do projeto para entender onde aquele conceito aparecia e o que mudava na interface.
 
-Na etapa seguinte, pedi à IA que assumisse a implementação das páginas, dos filtros, da ilustração, dos testes e da publicação. Também usei IA para revisar esta documentação. Duas correções mostram como as sugestões foram verificadas na prática.
+### Como apliquei os fundamentos
 
-- **Tipagem do tema.** O ESLint rejeitou a interface vazia sugerida para `DefaultTheme`. A [declaração revisada](./styles/styled.d.ts) define `colors` e `typography` a partir dos tipos do próprio tema.
-- **Interação por teclado.** O teste com Enter no elemento `summary` falhou no jsdom. O teste automatizado passou a verificar a expansão por clique, e a ativação com Enter foi validada separadamente no navegador.
+- **JavaScript.** Comecei praticando funções de seta e desestruturação com objetos simples. Depois, consegui entender como `({ theme }) => theme.colors.primary` extrai o tema das propriedades de um componente e retorna a cor usada no CSS.
+- **React.** Para entender `children`, pedi um exemplo com um cartão que recebia um título e um botão. No [layout da aplicação](./app/layout.tsx), reconheci a mesma ideia em outra escala. O conteúdo de cada página fica entre o cabeçalho e o rodapé, dentro do provider.
+- **CSS e Design System.** Consultei os valores do [tema](./styles/theme.ts) e pratiquei a troca da cor e do tamanho de um título. Usei `primaryDark` e `headlineXl` para aplicar o verde Emerald-80 e o tamanho de `3rem` sem repetir os valores no componente.
+
+Na etapa de implementação, pedi à IA que desenvolvesse as páginas, os filtros, a ilustração e os testes e configurasse a publicação. Também usei a ferramenta para revisar o README. Os exemplos abaixo mostram dois pontos em que foi preciso rever as sugestões iniciais.
+
+### O que mudou depois da validação
+
+**Tipagem do tema.** A primeira versão de `DefaultTheme` estendia um tipo sem declarar propriedades, o que gerou um erro no ESLint. Na [versão revisada](./styles/styled.d.ts), `colors` e `typography` usam os tipos extraídos diretamente do tema. Assim, o TypeScript acompanha as alterações nesses dois grupos.
+
+**Teclado nas dúvidas frequentes.** O teste com Enter em `summary` falhou no jsdom. Para separar o comportamento do ambiente simulado do comportamento da página, a [suíte automatizada](./tests/componentes.test.tsx) passou a verificar a expansão por clique. A ativação com Enter foi conferida no navegador real.
 
 ## Deploy no GitHub Pages
 
