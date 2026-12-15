@@ -2,11 +2,16 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronUp, Mail } from "lucide-react";
+import { ChevronUp, Mail, Sprout, HeartPulse, ShieldCheck } from "lucide-react";
 import styled from "styled-components";
 
 const Base = styled.footer`
-  color: #252525;
+  color: #014c37;
+  background: #effaf6;
+  border-top: .375rem solid #4fb494;
+  .marca { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
+  nav strong { display: flex; gap: .6rem; align-items: center; }
+  nav strong svg { color: #007756; }
   padding-block: 2rem;
   font-size: 0.95rem;
   nav {
@@ -42,42 +47,42 @@ const Base = styled.footer`
   .top:hover { background: #e3f6ef; }
 `;
 
-const site = "https://lacreisaude.com.br";
+
 
 export default function Footer() {
   return (
     <Base>
       <div className="wrap">
-        <nav aria-label="Rodapé">
-          <div>
+        <div className="marca">
             <Link href="/">
               <Image src={(process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/marca-rodape.svg"}
                 width={170} height={48} alt="Lacrei Saúde" loading="lazy" />
             </Link>
-            <a className="contact" href="mailto:contato@lacreisaude.com.br">
+            <Link className="contact" href="/contato">
               <Mail size={20} aria-hidden /> Contato
-            </a>
+            </Link>
+        </div>
+        <nav aria-label="Rodapé">
+          <div>
+            <strong><Sprout aria-hidden />Lacrei Saúde</strong>
+            <Link href="/quem-somos">Quem somos</Link>
+            <Link href="/nosso-proposito">Nosso propósito</Link>
+            <Link href="/acessibilidade">Acessibilidade</Link>
           </div>
           <div>
-            <strong>Lacrei Saúde</strong>
-            <a href={site + "/quem-somos/"}>Quem somos</a>
-            <a href={site + "/quem-somos/#proposito"}>Nosso propósito</a>
-            <a href={site + "/acessibilidade/"}>Acessibilidade</a>
-          </div>
-          <div>
-            <strong>Saúde</strong>
+            <strong><HeartPulse aria-hidden />Saúde</strong>
             <Link href="/profissionais">Encontrar profissionais</Link>
-            <Link href="/#ajuda">Dúvidas frequentes</Link>
+            <Link href="/duvidas-frequentes">Dúvidas frequentes</Link>
           </div>
           <div>
-            <strong>Segurança e privacidade</strong>
-            <a href={site + "/politica-de-privacidade/"}>Política de privacidade</a>
-            <a href={site + "/termos-de-uso/"}>Termos de uso</a>
-            <a href={site + "/direitos-de-titular/"}>Direitos de titular</a>
+            <strong><ShieldCheck aria-hidden />Segurança e privacidade</strong>
+            <Link href="/politica-de-privacidade">Política de privacidade</Link>
+            <Link href="/termos-de-uso">Termos de uso</Link>
+            <Link href="/direitos-de-titular">Direitos de titular</Link>
           </div>
         </nav>
         <div className="note">
-          <p>Projeto demonstrativo para o desafio da Lacrei Saúde. Os perfis são fictícios e os links institucionais levam ao site oficial.</p>
+          <p>Projeto demonstrativo para o desafio da Lacrei Saúde. Os perfis são fictícios e não há agendamentos.</p>
           <a className="top" href="#topo" aria-label="Voltar ao topo"><ChevronUp aria-hidden /></a>
         </div>
       </div>

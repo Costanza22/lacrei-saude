@@ -40,7 +40,7 @@ export default function Header() {
             </picture>
           </Link>
           <nav aria-label="Principal">
-            <Link href="/#ajuda" aria-label="Ajuda" className="help">
+            <Link href="/duvidas-frequentes" aria-label="Ajuda" className="help">
               <CircleHelp aria-hidden size={22} /><span>Ajuda</span>
             </Link>
             <Action href="/profissionais" aria-label="Encontrar profissionais">

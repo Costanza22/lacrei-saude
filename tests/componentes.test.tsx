@@ -21,12 +21,18 @@ test("o cabeçalho oferece atalho de teclado antes da navegação", async () => 
   await user.tab();
   expect(document.activeElement).toBe(screen.getByText("Pular para o conteúdo"));
   const nav = within(screen.getByRole("navigation", { name: "Principal" }));
-  expect(nav.getByRole("link", { name: "Ajuda" }).getAttribute("href")).toBe("/#ajuda");
+  expect(nav.getByRole("link", { name: "Ajuda" }).getAttribute("href")).toBe("/duvidas-frequentes");
 });
 
 test("o rodapé volta para o início", () => {
   render(<Providers><Footer /></Providers>);
   expect(screen.getByRole("link", { name: "Lacrei Saúde" }).getAttribute("href")).toBe("/");
+  const rotas = screen.getAllByRole("link").map(link => link.getAttribute("href"));
+  expect(rotas).toEqual(expect.arrayContaining([
+    "/contato", "/quem-somos", "/nosso-proposito", "/acessibilidade",
+    "/profissionais", "/duvidas-frequentes", "/politica-de-privacidade",
+    "/termos-de-uso", "/direitos-de-titular",
+  ]));
   expect(screen.getByAltText("Lacrei Saúde").getAttribute("loading")).toBe("lazy");
 });
 
