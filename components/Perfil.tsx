@@ -14,17 +14,20 @@ const Card = styled.article`
   border: 1px solid #c9e4dc;
   border-radius: 1rem;
   padding: 1.5rem;
-  background: linear-gradient(#effaf6 5.5rem,white 5.5rem);
-  &:nth-child(3n+2) { background: linear-gradient(#f4eeff 5.5rem,white 5.5rem); }
-  &:nth-child(3n+3) { background: linear-gradient(#fff5df 5.5rem,white 5.5rem); }
+  background: linear-gradient(var(--cor-area) 5.5rem,white 5.5rem);
+  box-shadow: 0 4px 14px #014c370d;
+  &:focus-within { border-color: #007756; }
+  svg { flex-shrink: 0; }
   h2 { margin-top: .75rem; color: #014c37; }
   .top span { background: white; }
+  .top button { background: white; border-radius: 50%; }
   .top button:hover { color: #014c37; }
   h2 { font-size: 1.45rem; }
   small { font-size: .95rem; color: #475951; }
   p { display: flex; align-items: center; gap: .5rem; }
   span { background: #e3f6ef; color: #014c37; border-radius: 2rem; padding: .25rem .8rem; }
-  button { margin-top: auto; }
+  > button { margin-top: auto; padding-inline: 1rem; border-radius: .5rem; border: 1px solid #007756; text-decoration: none; width: 100%; }
+  > button:hover { background: #effaf6; }
   .top { flex-wrap: wrap; width: 100%; display: flex; align-items: center; gap: .75rem; }
   .top b { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: #014c37; color: white; }
   .top button { margin-left: auto; min-width: 44px; display: grid; place-items: center; }
@@ -47,7 +50,7 @@ export function PerfilCard({ perfil, salvo, alternar, selecionado, limite, compa
   const modal = useRef<HTMLDialogElement>(null);
   const titulo = useId();
   return (
-    <Card>
+    <Card data-area={perfil.area}>
       <div className="top">
         <b aria-hidden>{perfil.nome.split(" ").map(parte => parte[0]).join("")}</b>
         <span>{perfil.modo}</span>

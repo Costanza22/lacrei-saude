@@ -19,7 +19,11 @@ const Section = styled.section`
   .comparacao h2 { font-size: 1.25rem; color: #014c37; }
   .dupla { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; overflow-wrap: anywhere; }
   .dupla div { border-top: 1px solid #c9e4dc; padding-top: .75rem; margin-top: .75rem; }
-  .dupla p { margin-top: .5rem; }
+  .dupla p { display: flex; align-items: center; gap: .5rem; margin-top: .5rem; }
+  .dupla svg { flex-shrink: 0; }
+  .dupla div { border-top: .5rem solid var(--cor-area); }
+  @media(max-width: 32rem) { .dupla { grid-template-columns: 1fr; } }
+  .status strong { color: #014c37; font-size: 1.125rem; }
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
@@ -128,7 +132,7 @@ export default function Busca() {
         {dupla.length < 2 && <p>{dupla.length ? "Escolha mais um perfil. Você pode mudar os filtros." : "Marque dois perfis para ver as diferenças lado a lado."}</p>}
         <div className="dupla">
           {dupla.map(p => (
-            <div key={p.id}>
+            <div key={p.id} data-area={p.area}>
               <strong>{p.nome}</strong>
               <p>{p.modo}</p>
               <ResumoPerfil perfil={p} />

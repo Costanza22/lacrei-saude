@@ -15,6 +15,7 @@ const Jornada = styled.section`
   border: 1px solid #c9e4dc;
   border-radius: 1.5rem;
   overflow: hidden;
+  box-shadow: 0 8px 28px #014c370d;
   .poster { display: flex; flex-direction: column; background: #014c37; color: white; }
   .intro, .passo { padding: clamp(1.25rem,4vw,4rem); }
   .intro { padding-bottom: 0; }
@@ -31,10 +32,17 @@ const Jornada = styled.section`
     border: 1px solid #526d65; border-radius: .75rem; margin-bottom: .75rem; cursor: pointer; }
   label:has(:checked) { background: #effaf6; box-shadow: inset 0 0 0 1px #007756; border-color: #007756; }
   label:focus-within { outline: 3px solid #134e92; outline-offset: 3px; }
-  label:hover { border-color: #014c37; }
+  label:hover { border-color: #014c37; background: #f3faf8; }
+  label strong { color: #014c37; font-size: 1.125rem; }
+  label span { min-width: 0; overflow-wrap: anywhere; }
+  label small { color: #364f47; }
+  @media(max-width: 26rem) {
+    label { gap: .625rem; padding: .75rem; }
+    .intro p { font-size: 1rem; }
+    .rodape button { width: 100%; }
+  }
   label svg { padding: .55rem; background: #d5ede5; border-radius: 50%; flex-shrink: 0; color: #014c37; }
-  label:nth-child(2) svg { background: #eee6ff; }
-  label:nth-child(3) svg { background: #fff0cb; }
+  label[data-area] svg { background: var(--cor-area); }
   label:nth-child(4) svg { background: #ffe1d6; }
   small { display: block; font-size: .875rem; }
   input { margin-left: auto; width: 18px; height: 18px; accent-color: #007756; flex-shrink: 0; }
@@ -90,7 +98,7 @@ export default function Home() {
             {etapas[final ? 1 : 0].map(([valor, descricao, Icon], indice) => {
               const nome = valor || (final ? "Tanto faz" : "Todas as áreas");
               return (
-                <label key={nome}>
+                <label key={nome} data-area={final || !valor ? undefined : valor}>
                   <Icon aria-hidden size={42} />
                   <span><strong>{nome}</strong><small id={`descricao-${indice}`}>{descricao}</small></span>
                   <input type="radio" name={final ? "modo" : "area"} aria-label={nome} aria-describedby={`descricao-${indice}`}

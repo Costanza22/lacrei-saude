@@ -32,3 +32,11 @@ html.contraste img { background: white; }
 html.contraste :focus-visible { outline-color: #ffe875 !important; }
 html.contraste label:has(:checked), html.contraste [aria-pressed="true"] { outline: 2px solid #ffe875; }
 html.contraste .marcador::after { background: linear-gradient(to right,#ffe875 var(--progresso,50%),#555 0) !important; }
+/* A cor acompanha a especialidade, inclusive ao filtrar os resultados. */
+[data-area] { --cor-area: #e3f6ef; }
+[data-area="Nutrição"] { --cor-area: #eee6ff; }
+[data-area="Clínica geral"] { --cor-area: #fff0cb; }
+@media (forced-colors: active) {
+  :focus-visible { outline: 3px solid Highlight !important; }
+}
+
