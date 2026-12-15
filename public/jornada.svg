@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" fill="none">
+  <defs>
+    <g id="flora">
+      <path d="M0 0Q3-72-38-124M0-28Q15-66 42-81" stroke="#c4f4cd" stroke-width="3"/>
+      <path d="M-13-78Q-65-91-57-116Q-26-111-13-78M-8-63Q-9-114 9-113Q23-90-8-63M12-49Q58-72 60-52Q42-33 12-49M-2-27Q-47-39-38-67Q-10-63-2-27" fill="#4fb494"/>
+      <path d="M-37-116C-73-115-62-144-46-138C-53-163-16-158-27-137C-5-145-9-111-37-116" fill="#ffac90"/>
+      <circle cx="-38" cy="-130" r="6" fill="#ffdb78"/>
+    </g>
+    <path id="star" d="M0-14Q1 0 12 0Q1 1 0 14Q-1 1-12 0Q-1-1 0-14" fill="#fff3cb"/>
+  </defs>
+  <circle cx="321" cy="108" r="88" fill="#ffdb78"/>
+  <circle cx="321" cy="108" r="101" stroke="#ffdb78" stroke-dasharray="2 7"/>
+  <use href="#star" x="76" y="64"/><use href="#star" x="184" y="24"/><use href="#star" x="448" y="44"/>
+  <path d="M123 68q14-8 24 6q4-15 21-15M175 91q11-7 20 3q4-11 17-10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M0 154Q100 15 271 130T480 83V280H0" fill="#4fb494"/>
+  <path d="M0 186C171 248 311 46 480 105V280H0" fill="#018762"/>
+  <path d="M291 129C172 180 402 149 329 206C305 225 202 224 216 280H86C98 212 291 214 308 191C332 163 188 167 291 129" fill="#fff3cb"/>
+  <path d="M0 147Q127 176 139 280H0M480 134Q354 137 287 280H480" fill="#003d30"/>
+  <use href="#flora" transform="translate(58 294) rotate(-9)"/><use href="#flora" transform="translate(421 290) scale(-1.15 1.15)"/>
+  <use href="#star" x="366" y="233"/><use href="#star" x="135" y="159"/>
+</svg>
