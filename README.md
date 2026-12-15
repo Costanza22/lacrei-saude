@@ -2,7 +2,7 @@
 
 # Lacrei Saúde
 
-**Desafio técnico de Front-end · Voluntariado**
+**Desafio técnico de Front-end 
 
 Uma demonstração de como pessoas LGBTQIAPN+ podem encontrar profissionais de saúde por cidade, especialidade e modalidade de atendimento.
 
