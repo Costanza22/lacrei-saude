@@ -43,9 +43,9 @@ export default function Leitura() {
         </div>
         <p>Tamanho da fonte</p>
         <div className="escala">
-          <button aria-label="Diminuir fonte" disabled={tamanho <= 90} onClick={() => definir(tamanho - 10)}>A−</button>
+          <button aria-label="A− Diminuir fonte" disabled={tamanho <= 90} onClick={() => definir(tamanho - 10)}>A−</button>
           <output aria-label="Tamanho da fonte">{tamanho}%</output>
-          <button aria-label="Aumentar fonte" disabled={tamanho >= 130} onClick={() => definir(tamanho + 10)}>A+</button>
+          <button aria-label="A+ Aumentar fonte" disabled={tamanho >= 130} onClick={() => definir(tamanho + 10)}>A+</button>
         </div>
         <label>Alto contraste<input type="checkbox" checked={contraste} onChange={e => ativar(e.target.checked)} /></label>
         <Quiet onClick={() => { definir(100); ativar(false); }}>Restaurar padrão</Quiet>
