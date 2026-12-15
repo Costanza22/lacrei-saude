@@ -15,6 +15,11 @@ const Section = styled.section`
   @media(min-width: 52rem) { .layout { grid-template-columns: 18rem minmax(0,1fr); } }
   h1 { color: #014c37; }
   .resumo { color: #014c37; font-size: 1.125rem; margin-bottom: .5rem; }
+  .comparacao { margin-bottom: 1.5rem; padding: 1rem; border: 1px solid #007756; border-radius: 1rem; }
+  .comparacao h2 { font-size: 1.25rem; color: #014c37; }
+  .dupla { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; overflow-wrap: anywhere; }
+  .dupla div { border-top: 1px solid #c9e4dc; padding-top: .75rem; margin-top: .75rem; }
+  .dupla p { margin-top: .5rem; }
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
@@ -40,6 +45,13 @@ const Section = styled.section`
 export default function Busca() {
   const [termo, setTermo] = useState("");
   const { area, modo, setArea, setModo } = usePreferencias();
+  const [selecao, setSelecao] = useState<number[]>([]);
+  const dupla = buscar("", "", "").filter(p => selecao.includes(p.id));
+
+  function comparar(id: number) {
+    setSelecao(ids => ids.includes(id) ? ids.filter(item => item !== id) : [...ids, id].slice(0, 2));
+  }
+
   const [favoritos, setFavoritos] = useState<number[]>([]);
   const [somenteSalvos, setSomenteSalvos] = useState(false);
   const [aviso, setAviso] = useState("");
@@ -111,10 +123,27 @@ export default function Busca() {
         </Quiet>
 
       </div>
+      <section className="comparacao" aria-label="Comparação de profissionais">
+        <h2 aria-live="polite">Comparar perfis ({dupla.length} de 2)</h2>
+        {dupla.length < 2 && <p>{dupla.length ? "Escolha mais um perfil. Você pode mudar os filtros." : "Marque dois perfis para ver as diferenças lado a lado."}</p>}
+        <div className="dupla">
+          {dupla.map(p => (
+            <div key={p.id}>
+              <strong>{p.nome}</strong>
+              <p>{p.area}</p>
+              <p>{p.modo}</p>
+              <p>{p.cidade}</p>
+              <p>{p.bio}</p>
+              <Quiet aria-label={`Remover ${p.nome} da comparação`} onClick={() => comparar(p.id)}>Remover</Quiet>
+            </div>
+          ))}
+        </div>
+      </section>
       {aviso && <p role="alert">{aviso}</p>}
       {somenteSalvos && !favoritos.length ? <p>Use o coração nos perfis para criar sua lista de favoritos.</p> : lista.length === 0 && <p>Nenhum perfil encontrado. Tente outra cidade ou remova um filtro.</p>}
       <div className="grid">
-        {lista.map(p => <PerfilCard key={p.id} perfil={p} salvo={favoritos.includes(p.id)} alternar={() => alternar(p.id)} />)}
+        {lista.map(p => <PerfilCard key={p.id} selecionado={selecao.includes(p.id)}
+          limite={selecao.length === 2} comparar={() => comparar(p.id)} perfil={p} salvo={favoritos.includes(p.id)} alternar={() => alternar(p.id)} />)}
       </div>
       </div>
       </div>

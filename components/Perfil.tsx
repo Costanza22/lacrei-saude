@@ -28,6 +28,8 @@ const Card = styled.article`
   .top { width: 100%; display: flex; align-items: center; gap: .75rem; }
   .top b { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: #014c37; color: white; }
   .top button { margin-left: auto; min-width: 44px; display: grid; place-items: center; }
+  label { display: flex; gap: .5rem; align-items: center; min-height: 44px; cursor: pointer; }
+  label input { margin: 0; width: 1.2rem; height: 1.2rem; accent-color: #007756; }
   dialog {
     width: min(92%, 28rem);
     padding: 2rem;
@@ -39,7 +41,16 @@ const Card = styled.article`
   }
 `;
 
-export function PerfilCard({ perfil, salvo, alternar }: { perfil: Perfil; salvo: boolean; alternar: () => void }) {
+type Props = {
+  perfil: Perfil;
+  salvo: boolean;
+  alternar: () => void;
+  selecionado: boolean;
+  limite: boolean;
+  comparar: () => void;
+};
+
+export function PerfilCard({ perfil, salvo, alternar, selecionado, limite, comparar }: Props) {
   const modal = useRef<HTMLDialogElement>(null);
   const titulo = useId();
   return (
@@ -59,6 +70,11 @@ export function PerfilCard({ perfil, salvo, alternar }: { perfil: Perfil; salvo:
       <Quiet aria-label={`Ver perfil de ${perfil.nome}`} onClick={() => modal.current?.showModal()}>
         Ver perfil
       </Quiet>
+      <label>
+        <input type="checkbox" checked={selecionado} disabled={limite && !selecionado}
+          aria-label={`Comparar ${perfil.nome}`} onChange={comparar} />
+        Comparar
+      </label>
       <dialog ref={modal} aria-labelledby={titulo}>
         <h2 id={titulo}>{perfil.nome}</h2>
         <p>{perfil.area} · {perfil.modo} · {perfil.cidade}</p>
