@@ -26,7 +26,8 @@ test("o cabeçalho oferece atalho de teclado antes da navegação", async () => 
 
 test("o rodapé volta para o início", () => {
   render(<Providers><Footer /></Providers>);
-  expect(screen.getByText("Lacrei Saúde").getAttribute("href")).toBe("/");
+  expect(screen.getByRole("link", { name: "Lacrei Saúde" }).getAttribute("href")).toBe("/");
+  expect(screen.getByAltText("Lacrei Saúde").getAttribute("loading")).toBe("lazy");
 });
 
 test("a pergunta expande ao clicar", async () => {
@@ -49,4 +50,3 @@ test("a busca ignora acentos, combina filtros e permite recomeçar", async () =>
   await user.click(screen.getByRole("button", { name: "Limpar filtros" }));
   expect(screen.getByRole("status").textContent).toBe("6 perfis");
 });
-

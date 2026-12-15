@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import styled from "styled-components";
 
@@ -18,7 +19,10 @@ export default function Footer() {
     <Base>
       <div className="wrap">
         <nav aria-label="Rodapé">
-          <Link href="/">Lacrei Saúde</Link>
+          <Link href="/">
+            <Image src={(process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/marca-rodape.svg"}
+              width={170} height={48} alt="Lacrei Saúde" loading="lazy" />
+          </Link>
           <Link href="/profissionais">Profissionais</Link>
           <Link href="/#ajuda">Dúvidas frequentes</Link>
         </nav>
